@@ -5,67 +5,109 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arcadowa Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--blue:#00d9ff;--purple:#9b4dff;--bg:#060914}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#090b12;color:#f4f4f8;font-family:Arial,sans-serif;padding:35px 18px}
-main{max-width:900px;margin:auto}
-header{text-align:center;margin:30px 0 45px}
-h1{font-size:clamp(42px,8vw,76px);margin:0;color:#fff;text-shadow:0 0 12px #9b42ff,0 0 35px #6b20ff;letter-spacing:3px}
-header p{color:#aaa;letter-spacing:5px}
-.panel{background:#151824;border:1px solid #34394e;border-radius:14px;padding:22px;margin-bottom:22px;box-shadow:0 0 25px #0008}
-h2{margin-top:0;color:#c69aff}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;color:#999;font-size:12px;letter-spacing:2px;padding:12px 8px}
-td{padding:16px 8px;border-top:1px solid #303448}
-td:first-child{color:#b88cff;font-weight:bold;width:55px}
-td:last-child{font-size:22px;font-weight:bold;text-align:right}
-tr:first-child td{color:#ffd36b}
-.status{color:#aaa;font-size:13px;margin-top:12px}
-input{width:100%;padding:12px;margin:7px 0;background:#0d101a;border:1px solid #454b63;border-radius:7px;color:white}
-button{padding:11px 17px;border:0;border-radius:7px;background:#873cff;color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
-button:hover{background:#a66aff}
-button.secondary{background:#34394e}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#17204a 0%,#090d20 42%,#040610 100%);color:#eaf4ff;font-family:'Rajdhani',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#3c66ff0b 1px,transparent 1px),linear-gradient(90deg,#3c66ff0b 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-1}
+.ambient{position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(110px);opacity:.16;pointer-events:none;animation:float 12s ease-in-out infinite alternate;z-index:-1}
+.a1{background:#087dff;top:-180px;left:-180px}
+.a2{background:#9b24ff;right:-200px;top:300px;animation-delay:-5s}
+.a3{background:#00d9ff;bottom:-300px;left:30%;animation-delay:-8s}
+@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
+main{width:min(920px,94%);margin:auto;padding:45px 0 70px}
+header{text-align:center;margin:15px 0 48px;position:relative}
+.eyebrow{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:7px;color:#7f9bce;margin-bottom:18px}
+h1{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(36px,8vw,76px);letter-spacing:clamp(1px,1vw,7px);line-height:1.15;margin:0;background:linear-gradient(100deg,#67eaff 5%,#fff 28%,#a78bff 53%,#4ccfff 75%,#fff);background-size:250% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 5s linear infinite;filter:drop-shadow(0 0 16px #387dff99)}
+@keyframes shine{to{background-position:250% center}}
+.subtitle{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:5px;color:#91a9d5;margin-top:17px}
+.header-line{width:180px;height:2px;margin:25px auto;background:linear-gradient(90deg,transparent,#00d9ff,#9b4dff,transparent);box-shadow:0 0 15px #00bfff}
+.panel{background:linear-gradient(145deg,#111a31e8,#090e20ed);border:1px solid #5878b84a;border-radius:15px;padding:24px;position:relative;box-shadow:0 15px 55px #0008,inset 0 0 30px #182e5a22;backdrop-filter:blur(12px)}
+.panel:before{content:"";position:absolute;inset:-1px;border-radius:15px;padding:1px;background:linear-gradient(120deg,#00d9ff66,transparent 35%,#9b4dff66);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:10px}
+h2{font-family:Orbitron,sans-serif;font-size:16px;letter-spacing:2px;margin:0;color:#d9e8ff}
+.live{font-family:Orbitron,sans-serif;font-size:9px;color:#65ffc5;letter-spacing:1px;display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;background:#65ffc5;border-radius:50%;box-shadow:0 0 10px #65ffc5;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.3;box-shadow:0 0 2px #65ffc5}}
+.table-head{display:grid;grid-template-columns:55px 1fr 100px;padding:0 16px 12px;color:#7187b3;font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:2px}
+.table-head span:last-child{text-align:right}
+#rows{display:flex;flex-direction:column;gap:10px}
+.team-row{--c:#4d9eff;--glow:#267bff;display:grid;grid-template-columns:55px 1fr 100px;align-items:center;min-height:72px;padding:10px 16px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:10px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 13%,#0a1021),#10182b 75%);position:relative;overflow:hidden;animation:appear .6s both;transition:transform .35s,border-color .35s,box-shadow .35s}
+.team-row:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--c) 15%,transparent),transparent 75%);transform:translateX(-110%);animation:sweep 6s ease-in-out infinite}
+.team-row:after{content:"";position:absolute;left:0;top:12%;bottom:12%;width:3px;background:var(--c);box-shadow:0 0 13px var(--glow);border-radius:5px}
+@keyframes sweep{0%,65%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.team-row:hover{transform:translateX(5px);box-shadow:0 0 24px color-mix(in srgb,var(--glow) 35%,transparent);border-color:var(--c)}
+.rank{font-family:Orbitron,sans-serif;font-weight:900;font-size:20px;color:var(--c);text-shadow:0 0 12px var(--glow)}
+.team-name{font-size:21px;font-weight:700;letter-spacing:1px;color:#edf5ff;position:relative}
+.score{font-family:Orbitron,sans-serif;font-weight:800;font-size:21px;text-align:right;color:var(--c);text-shadow:0 0 13px var(--glow);position:relative;transition:transform .3s}
+.team-row:nth-child(1){--c:#ffe58a;--glow:#ffbd35;background:linear-gradient(100deg,#79551c3d,#181a2b 75%);box-shadow:0 0 27px #ffbd352b,inset 0 0 20px #ffbd3510;animation:appear .6s both,goldpulse 3s ease-in-out infinite}
+.team-row:nth-child(2){--c:#a8eaff;--glow:#36cfff;box-shadow:0 0 20px #36cfff22;animation-delay:.08s}
+.team-row:nth-child(3){--c:#d0a1ff;--glow:#a34cff;box-shadow:0 0 20px #a34cff20;animation-delay:.16s}
+.team-row:nth-child(4){--c:#648cff;--glow:#3568ff;animation-delay:.24s}
+.team-row:nth-child(5){--c:#54d9ff;--glow:#00baff;animation-delay:.32s}
+.team-row:nth-child(6){--c:#aa83ff;--glow:#8444ff;animation-delay:.40s}
+@keyframes goldpulse{50%{box-shadow:0 0 38px #ffbd3540,inset 0 0 24px #ffbd351c}}
+.status{text-align:center;color:#7187b3;font-size:13px;margin-top:17px;letter-spacing:1px}
+.admin{margin-top:24px}
+.admin h2{margin-bottom:20px}
+input,select{width:100%;padding:13px 14px;margin:7px 0;background:#080e1d;border:1px solid #33476e;border-radius:7px;color:#fff;font-family:Rajdhani,sans-serif;font-size:17px;outline:none}
+input:focus,select:focus{border-color:#00cfff;box-shadow:0 0 12px #00cfff35}
+label{color:#8da5d0;font-size:13px}
+button{padding:12px 19px;border:1px solid #4d9dff;border-radius:7px;background:linear-gradient(100deg,#155ac0,#7135c4);color:white;font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:1px;cursor:pointer;margin:8px 6px 0 0;transition:.25s;box-shadow:0 0 15px #397bff40}
+button:hover{transform:translateY(-2px);box-shadow:0 0 23px #6d64ff80;filter:brightness(1.2)}
+button.secondary{background:#202b43;border-color:#53617b}
+#message{color:#ffaaaa;font-size:14px;margin-top:12px}
 .hidden{display:none!important}
-#message{color:#ffb1b1;font-size:13px}
-@media(max-width:500px){body{padding:15px 8px}.panel{padding:13px}td{padding:13px 5px;font-size:14px}}
+footer{text-align:center;margin-top:30px;font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:3px;color:#4b6088}
+@media(max-width:550px){main{padding-top:25px}.panel{padding:15px}.table-head,.team-row{grid-template-columns:38px 1fr 70px;padding-left:10px;padding-right:10px}.team-name{font-size:17px}.score{font-size:16px}.rank{font-size:16px}.section-heading h2{font-size:12px}.live{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div class="ambient a1"></div><div class="ambient a2"></div><div class="ambient a3"></div>
 <main>
 <header>
+<div class="eyebrow">✦ THE ARENA CHAMPIONSHIP ✦</div>
 <h1>ARCADOWA CUP</h1>
-<p>LEAGUE OF LEGENDS · ARENA</p>
+<div class="subtitle">LEAGUE OF LEGENDS · ARENA</div>
+<div class="header-line"></div>
 </header>
 
 <section class="panel">
-<h2>🏆 Tabela wyników</h2>
-<table>
-<thead><tr><th>#</th><th>DRUŻYNA</th><th style="text-align:right">PUNKTY</th></tr></thead>
-<tbody id="rows">
-<tr><td colspan="3">Ładowanie wyników...</td></tr>
-</tbody>
-</table>
+<div class="section-heading">
+<h2>◈ CLASSIFICATION</h2>
+<div class="live"><span class="dot"></span> LIVE SCORES</div>
+</div>
+<div class="table-head"><span>RANK</span><span>TEAM</span><span>SCORE</span></div>
+<div id="rows"><div class="status">Ładowanie wyników...</div></div>
 <div class="status" id="status">Łączenie z serwerem...</div>
 </section>
 
-<section class="panel" id="loginPanel">
-<h2>🔐 Panel administratora</h2>
+<section class="panel admin" id="loginPanel">
+<h2>◈ ADMIN CONTROL</h2>
 <div id="loginForm">
-<input id="email" type="email" placeholder="Adres e-mail">
-<input id="password" type="password" placeholder="Hasło">
-<button id="loginButton">Zaloguj się</button>
+<label for="email">ADRES E-MAIL</label>
+<input id="email" type="email" placeholder="Twój adres e-mail">
+<label for="password">HASŁO</label>
+<input id="password" type="password" placeholder="Hasło administratora">
+<button id="loginButton">ZALOGUJ SIĘ ↗</button>
 </div>
 <div id="adminPanel" class="hidden">
-<p>Zalogowano jako administrator.</p>
-<label for="teamSelect">Drużyna</label>
-<select id="teamSelect" style="width:100%;padding:12px;background:#0d101a;color:white;border:1px solid #454b63;border-radius:7px"></select>
-<label for="scoreInput">Nowa liczba punktów</label>
+<p style="color:#75e4ff">● ZALOGOWANO JAKO ADMINISTRATOR</p>
+<label for="teamSelect">WYBIERZ DRUŻYNĘ</label>
+<select id="teamSelect"></select>
+<label for="scoreInput">NOWA LICZBA PUNKTÓW</label>
 <input id="scoreInput" type="number" min="0" value="0">
-<button id="saveButton">Zapisz wynik</button>
-<button id="logoutButton" class="secondary">Wyloguj</button>
+<button id="saveButton">ZAPISZ WYNIK ✓</button>
+<button id="logoutButton" class="secondary">WYLOGUJ</button>
 </div>
 <div id="message"></div>
 </section>
+<footer>ARCADOWA CUP · COMPETE BEYOND LIMITS</footer>
 </main>
 
 <script type="module">
@@ -121,12 +163,16 @@ function renderScores() {
   const sorted = [...teams].sort((a,b) => (scores[b] || 0) - (scores[a] || 0));
 
   sorted.forEach((team,index) => {
-    const tr = document.createElement("tr");
-    const rank = document.createElement("td");
-    const name = document.createElement("td");
-    const score = document.createElement("td");
+    const tr = document.createElement("div");
+    tr.className = "team-row";
+    const rank = document.createElement("div");
+    rank.className = "rank";
+    const name = document.createElement("div");
+    name.className = "team-name";
+    const score = document.createElement("div");
+    score.className = "score";
 
-    rank.textContent = index + 1;
+    rank.textContent = String(index + 1).padStart(2,"0");
     name.textContent = team;
     score.textContent = scores[team] || 0;
 
@@ -142,9 +188,9 @@ onSnapshot(standingsRef, snapshot => {
     scores = Object.fromEntries(teams.map(team => [team,0]));
   }
   renderScores();
-  status.textContent = "🟢 Wyniki aktualizują się na żywo";
+  status.textContent = "WYNIKI SYNCHRONIZOWANE NA ŻYWO";
 }, error => {
-  status.textContent = "🔴 Nie udało się pobrać wyników.";
+  status.textContent = "BŁĄD POŁĄCZENIA Z BAZĄ DANYCH";
   console.error(error);
 });
 
