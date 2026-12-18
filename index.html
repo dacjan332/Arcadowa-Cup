@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+<link rel="icon" type="image/png" href="favicon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arcadowa Cup</title>
@@ -1882,7 +1883,10 @@ function openTeamProfile(team){
     const opggId=`${gameName}-${tagLine}`;
 
     slot.className="roster-slot roster-player-link";
-    slot.textContent=`ZAWODNIK ${index+1}  ·  ${nickname} ↗`;
+
+    // WYŚWIETLAMY SAM NICK — LINK OP.GG POZOSTAJE AKTYWNY
+    slot.textContent=nickname;
+
     slot.href=`https://op.gg/lol/summoners/eune/${encodeURIComponent(opggId)}`;
     slot.target="_blank";
     slot.rel="noopener noreferrer";
@@ -1946,7 +1950,8 @@ function renderPodiumAndTeams(data){
     card.type="button";
     card.className="menu-link";
 
-    card.style.cssText="margin:0;text-align:left";
+    // NAZWY DRUŻYN WYŚRODKOWANE TYLKO NA LIŚCIE DRUŻYN
+    card.style.cssText="margin:0;text-align:center";
 
     card.textContent=
       `${String(index+1).padStart(2,"0")}  ${team}  ·  ${Number(data[team])||0} pkt`;
