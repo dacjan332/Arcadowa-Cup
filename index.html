@@ -15,7 +15,6 @@
   --bg:#080c19;
   --panel:#10182b;
   --text:#eaf2ff;
-  --muted:#8292b5;
 }
 
 *{box-sizing:border-box}
@@ -76,9 +75,10 @@ header{
   margin-bottom:20px;
 }
 
-/* ANIMOWANY TYTUŁ */
+/* TYTUŁ – POWOLNA ZMIANA KOLORÓW I FALOWANIE */
 
 h1{
+  display:inline-block;
   font-family:Orbitron,sans-serif;
   font-size:clamp(34px,8vw,72px);
   font-weight:900;
@@ -87,41 +87,46 @@ h1{
   margin:0;
 
   background:linear-gradient(
-    110deg,
-    #62dfff,
-    #a9a0ff,
-    #e2eaff,
-    #8c82ff,
-    #62dfff
+    100deg,
+    #65dfff 0%,
+    #a69aff 25%,
+    #e2d9ff 50%,
+    #a69aff 75%,
+    #65dfff 100%
   );
 
-  background-size:250% 100%;
-  color:transparent;
-  background-clip:text;
-  -webkit-background-clip:text;
+  background-size:300% 100%;
+  background-position:0% 50%;
 
-  filter:drop-shadow(0 0 12px #477fff55);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  filter:drop-shadow(0 0 13px #728cff66);
 
   animation:
-    titleWave 6s ease-in-out infinite,
-    titleColors 18s ease-in-out infinite;
+    titleWave 4s ease-in-out infinite,
+    titleColors 12s ease-in-out infinite;
 }
 
 @keyframes titleWave{
   0%,100%{
-    transform:translateY(0);
+    transform:translateY(0) scale(1);
   }
   50%{
-    transform:translateY(-5px);
+    transform:translateY(-7px) scale(1.015);
   }
 }
 
 @keyframes titleColors{
-  0%,100%{
+  0%{
     background-position:0% 50%;
   }
   50%{
     background-position:100% 50%;
+  }
+  100%{
+    background-position:0% 50%;
   }
 }
 
@@ -202,12 +207,13 @@ h2{
   gap:11px;
 }
 
-/* DRUŻYNY */
+/* WSPÓLNY STYL DRUŻYN */
 
 .team-row{
-  --accent:#668bdc;
-  --border:#405caa;
-  --background:#151f3b;
+  --accent:#a69aff;
+  --border:#655b91;
+  --background:#201d35;
+  --glow-color:#a69aff16;
 
   display:grid;
   grid-template-columns:55px 1fr 90px;
@@ -233,67 +239,66 @@ h2{
 
   transition:
     transform .25s ease,
-    box-shadow .25s ease,
-    border-color .25s ease;
+    box-shadow .25s ease;
 }
 
-/* TOP 1 – ZŁOTO */
+/* 1 – ZŁOTO */
 
 .team-row:nth-child(1){
-  --accent:#ffe09a;
-  --border:#a98742;
-  --background:#302817;
-  --glow-color:#e6b95a22;
+  --accent:#f2d18b;
+  --border:#92784d;
+  --background:#2b261d;
+  --glow-color:#e4c17b20;
 }
 
-/* TOP 2 – LODOWY BŁĘKIT */
+/* 2 – ZŁOTY FIOLET */
 
 .team-row:nth-child(2){
-  --accent:#b9eaff;
-  --border:#568eae;
-  --background:#172b3b;
-  --glow-color:#78d8ff1c;
+  --accent:#d9b3c9;
+  --border:#80677f;
+  --background:#292131;
+  --glow-color:#d9b3c915;
 }
 
-/* TOP 3 – FIOLET */
+/* 3 – JASNY FIOLET */
 
 .team-row:nth-child(3){
-  --accent:#b99aff;
-  --border:#7656a9;
-  --background:#241c3b;
-  --glow-color:#a47aff19;
+  --accent:#c5a9df;
+  --border:#796794;
+  --background:#252036;
+  --glow-color:#c5a9df14;
 }
 
-/* TOP 4 – NIEBIESKI */
+/* 4 – LAWENDOWY */
 
 .team-row:nth-child(4){
-  --accent:#779de8;
-  --border:#4967a1;
-  --background:#19243a;
-  --glow-color:#628aff15;
+  --accent:#afa9df;
+  --border:#6d6997;
+  --background:#202137;
+  --glow-color:#afa9df12;
 }
 
-/* TOP 5 – TURKUS */
+/* 5 – NIEBIESKO-FIOLETOWY */
 
 .team-row:nth-child(5){
-  --accent:#6bb9c8;
-  --border:#3c7883;
-  --background:#182c32;
-  --glow-color:#58b7c015;
+  --accent:#9daedb;
+  --border:#617394;
+  --background:#1d2638;
+  --glow-color:#9daedb10;
 }
 
-/* TOP 6 – STONOWANY GRANAT */
+/* 6 – SPOKOJNY NIEBIESKI */
 
 .team-row:nth-child(6){
-  --accent:#8290ad;
-  --border:#4d5a73;
-  --background:#202737;
-  --glow-color:#8498c00d;
+  --accent:#8daed0;
+  --border:#526e8c;
+  --background:#1a2938;
+  --glow-color:#8daed00c;
 }
 
 .team-row:hover{
   transform:translateX(4px);
-  box-shadow:0 0 19px var(--glow-color);
+  box-shadow:0 0 18px var(--glow-color);
 }
 
 .rank{
@@ -423,8 +428,12 @@ footer{
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
+  h1{
     animation:none!important;
+    background-position:50% 50%;
+  }
+
+  *,*:before,*:after{
     transition:none!important;
     scroll-behavior:auto!important;
   }
