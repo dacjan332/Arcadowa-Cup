@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -30,11 +29,203 @@ body{
   overflow-x:hidden;
 }
 
+/* NOWE MAGICZNE TŁO */
+
+.arcane-bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 0% 50%,#263b8520,transparent 38%),
+    radial-gradient(ellipse at 100% 50%,#7536a522,transparent 38%);
+}
+
+.arcane-bg:before{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  opacity:.45;
+  background:
+    radial-gradient(circle at 15% 30%,#477cff20 0,transparent 20%),
+    radial-gradient(circle at 85% 60%,#a05aff20 0,transparent 22%),
+    radial-gradient(circle at 50% 100%,#285dba12 0,transparent 35%);
+  animation:ambientGlow 12s ease-in-out infinite alternate;
+}
+
+.arcane-bg:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.45;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%,#9dcaff 50%,transparent 100%),
+    radial-gradient(2px 2px at 30% 70%,#a98cff 50%,transparent 100%),
+    radial-gradient(1px 1px at 60% 25%,#8bdfff 50%,transparent 100%),
+    radial-gradient(2px 2px at 80% 80%,#c3a0ff 50%,transparent 100%),
+    radial-gradient(1px 1px at 90% 15%,#8bdfff 50%,transparent 100%),
+    radial-gradient(2px 2px at 45% 45%,#a98cff 50%,transparent 100%),
+    radial-gradient(1px 1px at 20% 90%,#8bdfff 50%,transparent 100%);
+  background-size:350px 350px;
+  animation:particles 25s linear infinite;
+}
+
+.portal{
+  position:absolute;
+  width:min(34vw,440px);
+  height:min(34vw,440px);
+  min-width:220px;
+  min-height:220px;
+  top:50%;
+  border-radius:50%;
+  transform:translateY(-50%);
+  opacity:.55;
+  filter:blur(.2px);
+}
+
+.portal.left{
+  left:-230px;
+  background:radial-gradient(circle,
+    transparent 38%,
+    #4b8aff08 40%,
+    #4b8aff24 43%,
+    #4b8aff08 47%,
+    transparent 58%);
+  box-shadow:
+    0 0 45px #397aff20,
+    inset 0 0 45px #397aff15;
+  animation:portalPulse 8s ease-in-out infinite;
+}
+
+.portal.right{
+  right:-230px;
+  background:radial-gradient(circle,
+    transparent 38%,
+    #a36aff08 40%,
+    #a36aff28 43%,
+    #a36aff08 47%,
+    transparent 58%);
+  box-shadow:
+    0 0 45px #a36aff20,
+    inset 0 0 45px #a36aff15;
+  animation:portalPulse 9s ease-in-out infinite reverse;
+}
+
+.portal:before{
+  content:"";
+  position:absolute;
+  inset:12%;
+  border:1px solid #79aaff30;
+  border-radius:50%;
+  box-shadow:
+    0 0 20px #619aff20,
+    inset 0 0 20px #619aff15;
+  animation:portalRotate 35s linear infinite;
+}
+
+.portal.right:before{
+  border-color:#c19aff35;
+  animation-direction:reverse;
+}
+
+.portal:after{
+  content:"";
+  position:absolute;
+  inset:25%;
+  border:1px dashed #91bdff25;
+  border-radius:50%;
+  animation:portalRotate 45s linear infinite;
+}
+
+.portal.right:after{
+  border-color:#c19aff30;
+}
+
+.rune-ring{
+  position:absolute;
+  width:160px;
+  height:160px;
+  border:1px solid #7baaff20;
+  border-radius:50%;
+  box-shadow:
+    0 0 20px #619aff12,
+    inset 0 0 20px #619aff10;
+  opacity:.45;
+}
+
+.rune-ring.one{
+  left:7%;
+  top:18%;
+  animation:portalRotate 55s linear infinite;
+}
+
+.rune-ring.two{
+  right:8%;
+  bottom:12%;
+  width:220px;
+  height:220px;
+  border-color:#b18aff20;
+  animation:portalRotate 65s linear infinite reverse;
+}
+
+.arcane-line{
+  position:absolute;
+  height:1px;
+  width:35%;
+  opacity:.25;
+  background:linear-gradient(90deg,transparent,#6eabff,transparent);
+  filter:blur(.5px);
+}
+
+.arcane-line.one{
+  top:25%;
+  left:-5%;
+  transform:rotate(25deg);
+  animation:lineGlow 8s ease-in-out infinite;
+}
+
+.arcane-line.two{
+  bottom:25%;
+  right:-5%;
+  transform:rotate(-25deg);
+  background:linear-gradient(90deg,transparent,#b18aff,transparent);
+  animation:lineGlow 10s ease-in-out infinite reverse;
+}
+
+@keyframes ambientGlow{
+  from{transform:scale(1) translateY(0)}
+  to{transform:scale(1.12) translateY(-25px)}
+}
+
+@keyframes particles{
+  from{transform:translateY(0)}
+  to{transform:translateY(-350px)}
+}
+
+@keyframes portalPulse{
+  0%,100%{opacity:.35;scale:1}
+  50%{opacity:.7;scale:1.07}
+}
+
+@keyframes portalRotate{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+@keyframes lineGlow{
+  0%,100%{opacity:.1}
+  50%{opacity:.4}
+}
+
+/* DELIKATNA SIATKA W TLE */
+
 body:before{
   content:"";
   position:fixed;
   inset:0;
   pointer-events:none;
+  z-index:1;
   background-image:
     linear-gradient(#5b8fff08 1px,transparent 1px),
     linear-gradient(90deg,#5b8fff08 1px,transparent 1px);
@@ -50,13 +241,15 @@ body:before{
   filter:blur(120px);
   opacity:.12;
   pointer-events:none;
-  z-index:-1;
+  z-index:0;
 }
 
 .glow.blue{background:#087dff;top:-180px;left:-180px}
 .glow.purple{background:#873cff;right:-180px;top:300px}
 
 main{
+  position:relative;
+  z-index:2;
   width:min(900px,94%);
   margin:auto;
   padding:55px 0 70px;
@@ -74,6 +267,8 @@ header{
   color:#829dc9;
   margin-bottom:20px;
 }
+
+/* TYTUŁ – FALOWANIE I PŁYNNA ZMIANA KOLORÓW */
 
 h1{
   display:inline-block;
@@ -137,11 +332,12 @@ h1 span{
 
 .panel{
   position:relative;
-  background:linear-gradient(145deg,#131d33,#0d1426);
+  background:linear-gradient(145deg,#131d33f2,#0d1426f2);
   border:1px solid #354969;
   border-radius:14px;
   padding:24px;
-  box-shadow:0 15px 45px #0005;
+  box-shadow:0 15px 45px #0007;
+  backdrop-filter:blur(8px);
 }
 
 .section-heading{
@@ -196,6 +392,8 @@ h2{
   gap:11px;
 }
 
+/* WSPÓLNY STYL DRUŻYN */
+
 .team-row{
   --accent:#a69aff;
   --border:#655b91;
@@ -209,15 +407,25 @@ h2{
   padding:12px 15px;
   position:relative;
   overflow:hidden;
+
   border:1px solid var(--border);
   border-left:3px solid var(--accent);
   border-radius:9px;
-  background:linear-gradient(100deg,var(--background),#111a2d);
+  background:linear-gradient(
+    100deg,
+    var(--background),
+    #111a2d
+  );
+
   box-shadow:0 0 12px var(--glow-color);
   animation:enter .5s ease both;
-  transition:transform .25s ease,box-shadow .25s ease;
-  cursor:pointer;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
 }
+
+/* 1 – ZŁOTO */
 
 .team-row:nth-child(1){
   --accent:#f2d18b;
@@ -226,12 +434,16 @@ h2{
   --glow-color:#e4c17b20;
 }
 
+/* 2 – ZŁOTY FIOLET */
+
 .team-row:nth-child(2){
   --accent:#d9b3c9;
   --border:#80677f;
   --background:#292131;
   --glow-color:#d9b3c915;
 }
+
+/* 3 – JASNY FIOLET */
 
 .team-row:nth-child(3){
   --accent:#c5a9df;
@@ -240,6 +452,8 @@ h2{
   --glow-color:#c5a9df14;
 }
 
+/* 4 – LAWENDOWY */
+
 .team-row:nth-child(4){
   --accent:#afa9df;
   --border:#6d6997;
@@ -247,12 +461,16 @@ h2{
   --glow-color:#afa9df12;
 }
 
+/* 5 – NIEBIESKO-FIOLETOWY */
+
 .team-row:nth-child(5){
   --accent:#9daedb;
   --border:#617394;
   --background:#1d2638;
   --glow-color:#9daedb10;
 }
+
+/* 6 – SPOKOJNY NIEBIESKI */
 
 .team-row:nth-child(6){
   --accent:#8daed0;
@@ -288,6 +506,7 @@ h2{
   text-align:right;
   color:var(--accent);
   text-shadow:0 0 8px var(--glow-color);
+  transition:transform .25s ease;
 }
 
 @keyframes enter{
@@ -370,338 +589,6 @@ footer{
   color:#52688e;
 }
 
-/* PRAWA STRONA – PRZYCISK MENU */
-
-.menu-button{
-  position:fixed;
-  top:25px;
-  right:25px;
-  z-index:1001;
-  width:52px;
-  height:52px;
-  margin:0;
-  padding:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid #6277a8;
-  border-radius:12px;
-  background:linear-gradient(145deg,#18294a,#29204a);
-  box-shadow:0 0 20px #657fff30;
-  font-size:23px;
-}
-
-.menu-button:hover{
-  box-shadow:0 0 25px #8295ff65;
-}
-
-/* PRZYCIEMNIENIE TŁA POD MENU */
-
-.menu-overlay{
-  position:fixed;
-  inset:0;
-  z-index:1002;
-  background:#030611b8;
-  opacity:0;
-  visibility:hidden;
-  transition:opacity .3s ease,visibility .3s ease;
-}
-
-.menu-overlay.open{
-  opacity:1;
-  visibility:visible;
-}
-
-/* WYSUWANY PANEL */
-
-.side-menu{
-  position:fixed;
-  z-index:1003;
-  top:0;
-  right:0;
-  width:min(340px,85vw);
-  height:100vh;
-  padding:35px 25px;
-  background:linear-gradient(160deg,#17233d,#0b1020 75%);
-  border-left:1px solid #526b9d;
-  box-shadow:-15px 0 50px #0008;
-  transform:translateX(105%);
-  transition:transform .35s cubic-bezier(.22,.8,.25,1);
-  display:flex;
-  flex-direction:column;
-}
-
-.side-menu.open{
-  transform:translateX(0);
-}
-
-.menu-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding-bottom:25px;
-  border-bottom:1px solid #354969;
-  margin-bottom:25px;
-}
-
-.menu-title{
-  font-family:Orbitron,sans-serif;
-  font-size:17px;
-  letter-spacing:2px;
-  color:#c6caff;
-}
-
-.menu-close{
-  width:38px;
-  height:38px;
-  padding:0;
-  margin:0;
-  font-size:21px;
-  background:#202d49;
-  border-color:#536a98;
-}
-
-.menu-links{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-.menu-link{
-  width:100%;
-  margin:0;
-  padding:17px 15px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  text-align:left;
-  font-family:Rajdhani,sans-serif;
-  font-size:19px;
-  font-weight:700;
-  letter-spacing:.5px;
-  background:linear-gradient(100deg,#172743,#151a30);
-  border:1px solid #354969;
-  border-radius:9px;
-  color:#dce8ff;
-}
-
-.menu-link:hover,
-.menu-link.active{
-  background:linear-gradient(100deg,#263f69,#392858);
-  border-color:#8295d4;
-  box-shadow:0 0 16px #8295ff25;
-}
-
-.menu-icon{
-  width:25px;
-  text-align:center;
-  color:#a9a5ff;
-  font-size:20px;
-}
-
-.menu-bottom{
-  margin-top:auto;
-  padding-top:20px;
-  border-top:1px solid #354969;
-  color:#7186ad;
-  font-family:Orbitron,sans-serif;
-  font-size:9px;
-  letter-spacing:2px;
-  text-align:center;
-}
-
-/* DODATKOWE WIDOKI */
-
-.page-view{
-  animation:pageEnter .35s ease both;
-}
-
-@keyframes pageEnter{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.page-heading{
-  font-family:Orbitron,sans-serif;
-  color:#c6d6ff;
-  font-size:19px;
-  letter-spacing:2px;
-  margin:0 0 8px;
-}
-
-.page-description{
-  color:#91a8d1;
-  font-size:16px;
-  margin:0 0 25px;
-}
-
-.back-button{
-  background:#202d49;
-  border-color:#536a98;
-  margin:0 0 20px;
-}
-
-.history-list{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-.history-item{
-  background:#111c32;
-  border:1px solid #354969;
-  border-left:3px solid #9c83ff;
-  border-radius:8px;
-  padding:15px;
-}
-
-.history-team{
-  color:#dce8ff;
-  font-size:18px;
-  font-weight:700;
-}
-
-.history-change{
-  color:#aabde3;
-  font-size:15px;
-  margin-top:5px;
-}
-
-.history-date{
-  color:#7186ad;
-  font-size:12px;
-  margin-top:6px;
-}
-
-.team-profile{
-  background:linear-gradient(145deg,#17233d,#10182b);
-  border:1px solid #465b80;
-  border-radius:12px;
-  padding:22px;
-}
-
-.profile-name{
-  font-family:Orbitron,sans-serif;
-  font-size:clamp(20px,5vw,27px);
-  color:#dce8ff;
-  margin:0 0 12px;
-}
-
-.profile-stat{
-  display:inline-block;
-  margin:0 7px 20px 0;
-  padding:6px 10px;
-  border-radius:6px;
-  background:#263653;
-  color:#b9ccf2;
-  font-size:14px;
-}
-
-.roster-title{
-  color:#9eacd0;
-  font-family:Orbitron,sans-serif;
-  font-size:11px;
-  letter-spacing:2px;
-  margin:10px 0 14px;
-}
-
-.player-slot{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:13px;
-  margin-top:9px;
-  background:#0b1427;
-  border:1px solid #344969;
-  border-radius:8px;
-}
-
-.player-number{
-  width:34px;
-  height:34px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:7px;
-  background:#28385a;
-  color:#a9c8ff;
-  font-family:Orbitron,sans-serif;
-  font-size:13px;
-}
-
-.player-name{
-  color:#dce8ff;
-  font-size:17px;
-  font-weight:600;
-}
-
-.countdown-panel{
-  text-align:center;
-  padding:30px 15px;
-  background:linear-gradient(145deg,#172441,#211b3c);
-  border:1px solid #52669a;
-  border-radius:12px;
-  box-shadow:0 0 30px #657fff17;
-}
-
-.countdown-label{
-  color:#aabce2;
-  font-family:Orbitron,sans-serif;
-  font-size:11px;
-  letter-spacing:3px;
-  margin-bottom:25px;
-}
-
-.countdown-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-}
-
-.countdown-unit{
-  background:#0b1427;
-  border:1px solid #394c73;
-  border-radius:8px;
-  padding:15px 5px;
-}
-
-.countdown-number{
-  display:block;
-  font-family:Orbitron,sans-serif;
-  font-size:clamp(22px,5vw,34px);
-  font-weight:800;
-  color:#a9b5ff;
-  text-shadow:0 0 14px #8295ff65;
-}
-
-.countdown-unit small{
-  display:block;
-  color:#8da3cc;
-  font-size:11px;
-  margin-top:7px;
-  letter-spacing:1px;
-}
-
-.tournament-info{
-  margin-top:20px;
-  padding:18px;
-  background:#111c32;
-  border:1px solid #354969;
-  border-radius:9px;
-  color:#aabde3;
-  font-size:16px;
-  line-height:1.7;
-}
-
-.empty-history{
-  text-align:center;
-  padding:35px 15px;
-  color:#8295b8;
-  background:#111c32;
-  border:1px dashed #465b80;
-  border-radius:9px;
-}
-
 @media(max-width:550px){
   main{padding-top:30px}
   .panel{padding:15px}
@@ -715,16 +602,6 @@ footer{
   .team-name{font-size:17px}
   .rank,.score{font-size:16px}
   h2{font-size:12px}
-
-  .menu-button{
-    top:13px;
-    right:13px;
-    width:45px;
-    height:45px;
-  }
-
-  .countdown-grid{gap:5px}
-  .countdown-unit{padding:12px 3px}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -733,49 +610,63 @@ footer{
     scroll-behavior:auto!important;
   }
 }
+
+
+/* DODATKOWE WIDOKI I MENU — DODANE BEZ ZMIANY BAZOWEGO WYGLĄDU */
+.menu-toggle{position:fixed;right:22px;top:20px;z-index:30;width:48px;height:48px;padding:0;margin:0;border:1px solid #6d8bc5;background:#111b32eF;border-radius:10px;font-size:22px;box-shadow:0 0 22px #547cff30}
+.menu-toggle:hover{transform:scale(1.05)}
+.menu-overlay{position:fixed;inset:0;background:#030714a8;backdrop-filter:blur(3px);z-index:39;opacity:0;pointer-events:none;transition:opacity .28s}
+.menu-overlay.open{opacity:1;pointer-events:auto}
+.side-menu{position:fixed;z-index:40;right:0;top:0;height:100dvh;width:min(360px,88vw);padding:28px 24px;background:linear-gradient(155deg,#172543f5,#0a1021fa);border-left:1px solid #536eaa;box-shadow:-20px 0 60px #0009;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:12px}
+.side-menu.open{transform:translateX(0)}
+.menu-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.menu-brand{font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:2px;color:#c9dcff}
+.menu-close{width:38px;height:38px;padding:0;margin:0;font-size:20px;background:#1a2945}
+.menu-link{width:100%;text-align:left;margin:0;padding:16px 14px;background:linear-gradient(100deg,#1b3155,#292047);border-color:#405b8b;font-size:11px}
+.menu-link.active{border-color:#80cfff;box-shadow:0 0 16px #66baff35}
+.view-page{position:relative;z-index:2;width:min(900px,94%);margin:0 auto;padding:45px 0 70px;display:none;animation:pageIn .35s ease both}
+.view-page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page-back{margin:0 0 18px;background:#26334c;border-color:#53617b}
+.page-title{font-family:Orbitron,sans-serif;font-size:clamp(20px,4vw,30px);letter-spacing:2px;color:#dce9ff;margin:0 0 22px}
+#podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:0 0 25px}
+.podium-card{position:relative;text-align:center;padding:17px 8px 14px;border:1px solid var(--p-border);border-radius:10px;background:linear-gradient(150deg,var(--p-bg),#10182b);box-shadow:0 0 22px var(--p-glow);animation:podiumRise .7s cubic-bezier(.2,.8,.2,1) both;min-width:0}
+.podium-card:nth-child(1){min-height:122px;order:2}.podium-card:nth-child(2){min-height:98px;order:1}.podium-card:nth-child(3){min-height:88px;order:3}
+.podium-place{font-family:Orbitron,sans-serif;font-size:22px;font-weight:900;color:var(--p-color);text-shadow:0 0 12px var(--p-glow)}
+.podium-team{font-size:clamp(12px,2vw,17px);font-weight:700;margin:7px 0;overflow-wrap:anywhere}
+.podium-score{font-family:Orbitron,sans-serif;color:var(--p-color);font-size:14px}
+@keyframes podiumRise{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.team-row{cursor:pointer}.team-row:focus-visible{outline:2px solid #8bdcff;outline-offset:3px}
+.countdown{margin:24px auto 0;width:min(540px,100%);padding:13px 18px;border:1px solid #506a9b;border-radius:10px;background:linear-gradient(100deg,#111e37d9,#211a3bd9);box-shadow:0 0 22px #6b8cff1c;text-align:center}
+.countdown-label{font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:3px;color:#a8bee6;margin-bottom:8px}
+.countdown-time{font-family:Orbitron,sans-serif;font-size:clamp(16px,4vw,25px);font-weight:800;letter-spacing:2px;color:#b8d7ff;text-shadow:0 0 14px #789fff77}
+.countdown-date{font-size:13px;color:#879fc7;margin-top:5px}
+.history-list{display:flex;flex-direction:column;gap:10px}
+.history-item{display:grid;grid-template-columns:1fr auto;gap:6px 15px;padding:14px 16px;border:1px solid #354969;border-left:3px solid #8b9cff;border-radius:8px;background:linear-gradient(100deg,#17233a,#11182a)}
+.history-team{font-size:17px;font-weight:700;color:#e8efff}.history-change{font-family:Orbitron,sans-serif;font-size:13px;color:#a9d8ff;text-align:right}.history-date{grid-column:1/-1;color:#8398bd;font-size:12px}
+.roster-card{max-width:620px;margin:auto;padding:26px;border:1px solid #405b87;border-radius:12px;background:linear-gradient(145deg,#17233c,#0d1426);box-shadow:0 15px 45px #0007}
+.roster-meta{color:#9cb4dc;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:1px;margin-bottom:22px}
+.roster-slots{display:flex;flex-direction:column;gap:10px}.roster-slot{padding:15px 16px;border:1px solid #394f75;border-radius:8px;background:#0b1427;color:#b8c9e8;font-size:17px}
+.info-copy{color:#b4c5e4;font-size:18px;line-height:1.55}.info-copy strong{color:#e1ebff}
+@media(max-width:550px){.menu-toggle{right:12px;top:12px;width:43px;height:43px}#podium{gap:7px}.podium-card{padding:13px 5px}.history-item{padding:12px}.view-page{padding-top:30px}}
+
 </style>
 </head>
 
 <body>
+
+<!-- DEKORACJE TŁA -->
+<div class="arcane-bg">
+  <div class="portal left"></div>
+  <div class="portal right"></div>
+  <div class="rune-ring one"></div>
+  <div class="rune-ring two"></div>
+  <div class="arcane-line one"></div>
+  <div class="arcane-line two"></div>
+</div>
+
 <div class="glow blue"></div>
 <div class="glow purple"></div>
-
-<!-- PRZYCISK OTWIERAJĄCY MENU -->
-<button class="menu-button" id="menuButton" aria-label="Otwórz menu">☰</button>
-
-<!-- PANEL MENU -->
-<div class="menu-overlay" id="menuOverlay"></div>
-
-<aside class="side-menu" id="sideMenu">
-  <div class="menu-top">
-    <div class="menu-title">NAWIGACJA</div>
-    <button class="menu-close" id="menuClose" aria-label="Zamknij menu">×</button>
-  </div>
-
-  <nav class="menu-links">
-    <button class="menu-link active" data-page="home">
-      <span class="menu-icon">⌂</span>
-      Wyniki turnieju
-    </button>
-
-    <button class="menu-link" data-page="history">
-      <span class="menu-icon">◷</span>
-      Historia wyników
-    </button>
-
-    <button class="menu-link" data-page="teams">
-      <span class="menu-icon">♙</span>
-      Drużyny
-    </button>
-
-    <button class="menu-link" data-page="tournament">
-      <span class="menu-icon">✦</span>
-      Informacje o turnieju
-    </button>
-  </nav>
-
-  <div class="menu-bottom">ARCADOWA CUP · 2026</div>
-</aside>
 
 <main>
 <header>
@@ -783,135 +674,93 @@ footer{
   <h1><span>ARCADOWA CUP</span></h1>
   <div class="subtitle">LEAGUE OF LEGENDS · ARENA</div>
   <div class="header-line"></div>
+  <div class="countdown"><div class="countdown-label">START TURNIEJU</div><div class="countdown-time" id="countdownTime">ŁADOWANIE...</div><div class="countdown-date">19 GRUDNIA 2026 · 14:00</div></div>
 </header>
 
-<!-- STRONA GŁÓWNA -->
-<section id="homePage" class="page-view">
-  <section class="panel">
-    <div class="section-heading">
-      <h2>◈ CLASSIFICATION</h2>
-      <div class="live"><span class="dot"></span> LIVE SCORES</div>
-    </div>
+<section class="panel">
+  <div class="section-heading">
+    <h2>◈ CLASSIFICATION</h2>
+    <div class="live"><span class="dot"></span> LIVE SCORES</div>
+  </div>
 
-    <div class="table-head">
-      <span>RANK</span>
-      <span>TEAM</span>
-      <span>SCORE</span>
-    </div>
+  <div class="table-head">
+    <span>RANK</span>
+    <span>TEAM</span>
+    <span>SCORE</span>
+  </div>
 
-    <div id="rows">
-      <div class="status">Ładowanie wyników...</div>
-    </div>
+  <div id="podium" aria-label="Podium TOP 3"></div>
+  <div id="rows">
+    <div class="status">Ładowanie wyników...</div>
+  </div>
 
-    <div class="status" id="status">Łączenie z serwerem...</div>
-  </section>
-
-  <section class="panel admin" id="loginPanel">
-    <h2>◈ ADMIN CONTROL</h2>
-
-    <div id="loginForm">
-      <label for="email">ADRES E-MAIL</label>
-      <input id="email" type="email" placeholder="Twój adres e-mail">
-
-      <label for="password">HASŁO</label>
-      <input id="password" type="password" placeholder="Hasło administratora">
-
-      <button id="loginButton">ZALOGUJ SIĘ ↗</button>
-    </div>
-
-    <div id="adminPanel" class="hidden">
-      <p style="color:#75e4ff">● ZALOGOWANO JAKO ADMINISTRATOR</p>
-
-      <label for="teamSelect">WYBIERZ DRUŻYNĘ</label>
-      <select id="teamSelect"></select>
-
-      <label for="scoreInput">NOWA LICZBA PUNKTÓW</label>
-      <input id="scoreInput" type="number" min="0" value="0">
-
-      <button id="saveButton">ZAPISZ WYNIK ✓</button>
-      <button id="logoutButton" class="secondary">WYLOGUJ</button>
-    </div>
-
-    <div id="message"></div>
-  </section>
+  <div class="status" id="status">Łączenie z serwerem...</div>
 </section>
 
-<!-- HISTORIA WYNIKÓW -->
-<section id="historyPage" class="page-view hidden">
-  <button class="back-button" data-back>← POWRÓT DO WYNIKÓW</button>
+<section class="panel admin" id="loginPanel">
+  <h2>◈ ADMIN CONTROL</h2>
 
-  <section class="panel">
-    <h2 class="page-heading">◈ HISTORIA WYNIKÓW</h2>
-    <p class="page-description">Ostatnie zmiany punktacji wszystkich drużyn.</p>
+  <div id="loginForm">
+    <label for="email">ADRES E-MAIL</label>
+    <input id="email" type="email" placeholder="Twój adres e-mail">
 
-    <div id="historyList" class="history-list">
-      <div class="empty-history">Ładowanie historii...</div>
-    </div>
-  </section>
-</section>
+    <label for="password">HASŁO</label>
+    <input id="password" type="password" placeholder="Hasło administratora">
 
-<!-- DRUŻYNY -->
-<section id="teamsPage" class="page-view hidden">
-  <button class="back-button" data-back>← POWRÓT DO WYNIKÓW</button>
+    <button id="loginButton">ZALOGUJ SIĘ ↗</button>
+  </div>
 
-  <section class="panel" id="teamsListView">
-    <h2 class="page-heading">◈ DRUŻYNY</h2>
-    <p class="page-description">Wybierz drużynę, aby zobaczyć jej skład.</p>
-    <div id="teamCards" class="history-list"></div>
-  </section>
+  <div id="adminPanel" class="hidden">
+    <p style="color:#75e4ff">● ZALOGOWANO JAKO ADMINISTRATOR</p>
 
-  <section class="panel hidden" id="teamDetailView">
-    <button class="back-button" id="backToTeams">← WSZYSTKIE DRUŻYNY</button>
-    <div id="teamProfile"></div>
-  </section>
-</section>
+    <label for="teamSelect">WYBIERZ DRUŻYNĘ</label>
+    <select id="teamSelect"></select>
 
-<!-- INFORMACJE O TURNIEJU -->
-<section id="tournamentPage" class="page-view hidden">
-  <button class="back-button" data-back>← POWRÓT DO WYNIKÓW</button>
+    <label for="scoreInput">NOWA LICZBA PUNKTÓW</label>
+    <input id="scoreInput" type="number" min="0" value="0">
 
-  <section class="panel">
-    <h2 class="page-heading">◈ INFORMACJE O TURNIEJU</h2>
-    <p class="page-description">Przygotuj się na Arcadowa Cup.</p>
+    <button id="saveButton">ZAPISZ WYNIK ✓</button>
+    <button id="logoutButton" class="secondary">WYLOGUJ</button>
+  </div>
 
-    <div class="countdown-panel">
-      <div class="countdown-label">ODLICZANIE DO ROZPOCZĘCIA</div>
-
-      <div class="countdown-grid">
-        <div class="countdown-unit">
-          <span class="countdown-number" id="days">00</span>
-          <small>DNI</small>
-        </div>
-
-        <div class="countdown-unit">
-          <span class="countdown-number" id="hours">00</span>
-          <small>GODZIN</small>
-        </div>
-
-        <div class="countdown-unit">
-          <span class="countdown-number" id="minutes">00</span>
-          <small>MINUT</small>
-        </div>
-
-        <div class="countdown-unit">
-          <span class="countdown-number" id="seconds">00</span>
-          <small>SEKUND</small>
-        </div>
-      </div>
-    </div>
-
-    <div class="tournament-info">
-      <strong>NAZWA:</strong> Arcadowa Cup<br>
-      <strong>GRA:</strong> League of Legends – Arena<br>
-      <strong>DATA:</strong> 19 grudnia 2026<br>
-      <strong>GODZINA:</strong> 14:00<br>
-      <strong>STREFA CZASOWA:</strong> Polska
-    </div>
-  </section>
+  <div id="message"></div>
 </section>
 
 <footer>ARCADOWA CUP · COMPETE BEYOND LIMITS</footer>
 </main>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+<div class="menu-overlay" id="menuOverlay"></div>
+<nav class="side-menu" id="sideMenu" aria-label="Menu główne" aria-hidden="true">
+  <div class="menu-top"><div class="menu-brand">ARCADOWA CUP</div><button class="menu-close" id="menuClose" aria-label="Zamknij menu">×</button></div>
+  <button class="menu-link active" data-view="home">◈ WYNIKI</button>
+  <button class="menu-link" data-view="history">◷ HISTORIA WYNIKÓW</button>
+  <button class="menu-link" data-view="teams">♧ DRUŻYNY</button>
+  <button class="menu-link" data-view="info">✦ INFORMACJE O TURNIEJU</button>
+</nav>
+
+<section class="view-page" id="historyView">
+  <button class="page-back" data-go-home>← POWRÓT DO WYNIKÓW</button>
+  <h2 class="page-title">◷ HISTORIA WYNIKÓW</h2>
+  <div class="panel"><div id="historyList" class="history-list"><div class="status">Ładowanie historii...</div></div></div>
+</section>
+
+<section class="view-page" id="teamsView">
+  <button class="page-back" data-go-home>← POWRÓT DO WYNIKÓW</button>
+  <h2 class="page-title">♧ DRUŻYNY</h2>
+  <div class="panel"><div id="teamsList" class="history-list"></div></div>
+</section>
+
+<section class="view-page" id="teamView">
+  <button class="page-back" data-go-teams>← POWRÓT DO DRUŻYN</button>
+  <div class="roster-card"><h2 id="profileName" class="page-title">DRUŻYNA</h2><div class="roster-meta" id="profileMeta"></div><div class="roster-slots"><div class="roster-slot">Zawodnik 1 — nick do uzupełnienia</div><div class="roster-slot">Zawodnik 2 — nick do uzupełnienia</div><div class="roster-slot">Zawodnik 3 — nick do uzupełnienia</div></div></div>
+</section>
+
+<section class="view-page" id="infoView">
+  <button class="page-back" data-go-home>← POWRÓT DO WYNIKÓW</button>
+  <h2 class="page-title">✦ INFORMACJE O TURNIEJU</h2>
+  <div class="panel info-copy"><p><strong>Arcadowa Cup</strong> — turniej League of Legends.</p><p><strong>Start:</strong> 19 grudnia 2026, godz. 14:00.</p><p>Aktualne wyniki są synchronizowane na żywo. Kliknij nazwę drużyny w tabeli lub na liście drużyn, aby zobaczyć jej skład.</p></div>
+</section>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -963,7 +812,6 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const standingsRef = doc(db,"tournament","standings");
-const historyRef = collection(db,"tournament_history");
 
 let scores = {};
 let isAdmin = false;
@@ -976,74 +824,12 @@ const adminPanel = document.getElementById("adminPanel");
 const teamSelect = document.getElementById("teamSelect");
 const scoreInput = document.getElementById("scoreInput");
 
-const menuButton = document.getElementById("menuButton");
-const menuClose = document.getElementById("menuClose");
-const menuOverlay = document.getElementById("menuOverlay");
-const sideMenu = document.getElementById("sideMenu");
-
 teams.forEach(team=>{
   const option=document.createElement("option");
   option.value=team;
   option.textContent=team;
   teamSelect.appendChild(option);
 });
-
-/* MENU – OTWIERANIE I ZAMYKANIE */
-
-function openMenu(){
-  sideMenu.classList.add("open");
-  menuOverlay.classList.add("open");
-}
-
-function closeMenu(){
-  sideMenu.classList.remove("open");
-  menuOverlay.classList.remove("open");
-}
-
-menuButton.addEventListener("click",openMenu);
-menuClose.addEventListener("click",closeMenu);
-menuOverlay.addEventListener("click",closeMenu);
-
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape")closeMenu();
-});
-
-/* PRZEŁĄCZANIE WIDOKÓW */
-
-const pages={
-  home:document.getElementById("homePage"),
-  history:document.getElementById("historyPage"),
-  teams:document.getElementById("teamsPage"),
-  tournament:document.getElementById("tournamentPage")
-};
-
-function showPage(pageName){
-  Object.entries(pages).forEach(([name,element])=>{
-    element.classList.toggle("hidden",name!==pageName);
-  });
-
-  document.querySelectorAll(".menu-link").forEach(button=>{
-    button.classList.toggle(
-      "active",
-      button.dataset.page===pageName
-    );
-  });
-
-  closeMenu();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.querySelectorAll(".menu-link").forEach(button=>{
-  button.addEventListener("click",()=>{
-    showPage(button.dataset.page);
-  });
-});
-
-document.querySelectorAll("[data-back]").forEach(button=>{
-  button.addEventListener("click",()=>showPage("home"));
-});
-
-/* WYNIKI */
 
 function renderScores(){
   rows.innerHTML="";
@@ -1057,7 +843,6 @@ function renderScores(){
     tr.className="team-row";
     tr.tabIndex=0;
     tr.setAttribute("role","button");
-    tr.setAttribute("aria-label","Otwórz profil drużyny "+team);
 
     const rank=document.createElement("div");
     rank.className="rank";
@@ -1073,19 +858,8 @@ function renderScores(){
     score.textContent=Number(scores[team])||0;
 
     tr.append(rank,name,score);
-
-    tr.addEventListener("click",()=>openTeamProfile(team));
-    tr.addEventListener("keydown",event=>{
-      if(event.key==="Enter"||event.key===" "){
-        event.preventDefault();
-        openTeamProfile(team);
-      }
-    });
-
     rows.appendChild(tr);
   });
-
-  renderTeamCards();
 }
 
 onSnapshot(standingsRef,snapshot=>{
@@ -1102,198 +876,6 @@ onSnapshot(standingsRef,snapshot=>{
   status.textContent="BŁĄD POŁĄCZENIA Z BAZĄ DANYCH";
   console.error(error);
 });
-
-/* HISTORIA WYNIKÓW */
-
-const historyList=document.getElementById("historyList");
-
-const historyQuery=query(
-  historyRef,
-  orderBy("changedAt","desc"),
-  limit(50)
-);
-
-onSnapshot(historyQuery,snapshot=>{
-  historyList.innerHTML="";
-
-  if(snapshot.empty){
-    historyList.innerHTML=
-      '<div class="empty-history">Historia pojawi się tutaj po pierwszej zmianie punktów przez administratora.</div>';
-    return;
-  }
-
-  snapshot.forEach(historyDoc=>{
-    const item=historyDoc.data();
-
-    const card=document.createElement("div");
-    card.className="history-item";
-
-    const team=document.createElement("div");
-    team.className="history-team";
-    team.textContent=item.team||"Nieznana drużyna";
-
-    const change=document.createElement("div");
-    change.className="history-change";
-
-    const oldScore=Number(item.oldScore)||0;
-    const newScore=Number(item.newScore)||0;
-    const difference=newScore-oldScore;
-
-    change.textContent=
-      oldScore+" pkt → "+newScore+" pkt ("+
-      (difference>0?"+":"")+difference+")";
-
-    const date=document.createElement("div");
-    date.className="history-date";
-
-    if(item.changedAt&&item.changedAt.toDate){
-      date.textContent=item.changedAt.toDate().toLocaleString("pl-PL");
-    }else{
-      date.textContent="Zapisywanie daty...";
-    }
-
-    card.append(team,change,date);
-    historyList.appendChild(card);
-  });
-
-},error=>{
-  historyList.innerHTML=
-    '<div class="empty-history">Nie udało się załadować historii.</div>';
-  console.error("Historia:",error);
-});
-
-/* LISTA I PROFILE DRUŻYN */
-
-const teamCards=document.getElementById("teamCards");
-const teamProfile=document.getElementById("teamProfile");
-const teamsListView=document.getElementById("teamsListView");
-const teamDetailView=document.getElementById("teamDetailView");
-
-const roster={
-  "Serdeczny Smile":["Nick zawodnika 1","Nick zawodnika 2","Nick zawodnika 3"],
-  "Parafia Kota P":["Nick zawodnika 1","Nick zawodnika 2","Nick zawodnika 3"],
-  "Rice Team":["Nick zawodnika 1","Nick zawodnika 2","Nick zawodnika 3"],
-  "Cyrk Bez Klaunów":["Nick zawodnika 1","Nick zawodnika 2","Nick zawodnika 3"],
-  "HZEiP":["Nick zawodnika 1","Nick zawodnika 2","Nick zawodnika 3"],
-  "F.I.T.F":["Nick zawodnika 1","Nick zawodnika 2","Nick zawodnika 3"]
-};
-
-function renderTeamCards(){
-  teamCards.innerHTML="";
-
-  const sorted=[...teams].sort((a,b)=>
-    (Number(scores[b])||0)-(Number(scores[a])||0)
-  );
-
-  sorted.forEach((team,index)=>{
-    const card=document.createElement("button");
-    card.className="menu-link";
-    card.style.justifyContent="space-between";
-
-    const name=document.createElement("span");
-    name.textContent=String(index+1)+". "+team;
-
-    const points=document.createElement("span");
-    points.style.color="#a9b5ff";
-    points.textContent=(Number(scores[team])||0)+" pkt";
-
-    card.append(name,points);
-    card.addEventListener("click",()=>openTeamProfile(team));
-
-    teamCards.appendChild(card);
-  });
-}
-
-function openTeamProfile(team){
-  showPage("teams");
-
-  teamsListView.classList.add("hidden");
-  teamDetailView.classList.remove("hidden");
-
-  const sorted=[...teams].sort((a,b)=>
-    (Number(scores[b])||0)-(Number(scores[a])||0)
-  );
-
-  const rank=sorted.indexOf(team)+1;
-  const points=Number(scores[team])||0;
-
-  teamProfile.innerHTML="";
-
-  const title=document.createElement("h2");
-  title.className="profile-name";
-  title.textContent=team;
-
-  const rankBadge=document.createElement("span");
-  rankBadge.className="profile-stat";
-  rankBadge.textContent="MIEJSCE: "+rank;
-
-  const pointsBadge=document.createElement("span");
-  pointsBadge.className="profile-stat";
-  pointsBadge.textContent="PUNKTY: "+points;
-
-  const rosterTitle=document.createElement("div");
-  rosterTitle.className="roster-title";
-  rosterTitle.textContent="SKŁAD DRUŻYNY";
-
-  teamProfile.append(title,rankBadge,pointsBadge,rosterTitle);
-
-  roster[team].forEach((player,index)=>{
-    const slot=document.createElement("div");
-    slot.className="player-slot";
-
-    const number=document.createElement("div");
-    number.className="player-number";
-    number.textContent=String(index+1);
-
-    const playerName=document.createElement("div");
-    playerName.className="player-name";
-    playerName.textContent=player;
-
-    slot.append(number,playerName);
-    teamProfile.appendChild(slot);
-  });
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.getElementById("backToTeams").addEventListener("click",()=>{
-  teamDetailView.classList.add("hidden");
-  teamsListView.classList.remove("hidden");
-});
-
-/* ODLICZANIE – 19 GRUDNIA 2026, 14:00 CZASU POLSKIEGO */
-
-const tournamentStart=new Date("2026-12-19T14:00:00+01:00").getTime();
-
-function updateCountdown(){
-  const now=Date.now();
-  const difference=tournamentStart-now;
-
-  if(difference<=0){
-    document.querySelector(".countdown-label").textContent="TURNIEJ ROZPOCZĘTY!";
-
-    ["days","hours","minutes","seconds"].forEach(id=>{
-      document.getElementById(id).textContent="00";
-    });
-
-    return;
-  }
-
-  const days=Math.floor(difference/(1000*60*60*24));
-  const hours=Math.floor((difference/(1000*60*60))%24);
-  const minutes=Math.floor((difference/(1000*60))%60);
-  const seconds=Math.floor((difference/1000)%60);
-
-  document.getElementById("days").textContent=String(days).padStart(2,"0");
-  document.getElementById("hours").textContent=String(hours).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
-}
-
-updateCountdown();
-setInterval(updateCountdown,1000);
-
-/* LOGOWANIE ADMINISTRATORA */
 
 onAuthStateChanged(auth,async user=>{
   isAdmin=!!user&&user.uid===ADMIN_UID;
@@ -1338,8 +920,6 @@ document.getElementById("loginButton").addEventListener("click",async()=>{
   }
 });
 
-/* ZAPIS WYNIKU + HISTORIA */
-
 document.getElementById("saveButton").addEventListener("click",async()=>{
   if(!isAdmin)return;
 
@@ -1352,8 +932,7 @@ document.getElementById("saveButton").addEventListener("click",async()=>{
   }
 
   try{
-    const oldValue=Number(scores[team])||0;
-
+    const oldScore=Number(scores[team])||0;
     const updatedScores={...scores,[team]:value};
 
     await setDoc(standingsRef,{
@@ -1361,16 +940,18 @@ document.getElementById("saveButton").addEventListener("click",async()=>{
       updatedAt:new Date().toISOString()
     });
 
-    if(oldValue!==value){
-      await addDoc(historyRef,{
-        team:team,
-        oldScore:oldValue,
-        newScore:value,
-        changedAt:serverTimestamp()
-      });
+    if(oldScore!==value){
+      try{
+        await addDoc(collection(db,"tournament_history"),{
+          team,oldScore,newScore:value,changedAt:serverTimestamp()
+        });
+        message.textContent="Wynik zapisany i dodany do historii!";
+      }catch(historyError){
+        message.textContent="Wynik zapisany, ale historia nie została zapisana: "+historyError.message;
+      }
+    }else{
+      message.textContent="Wynik bez zmian — nie dodano wpisu do historii.";
     }
-
-    message.textContent="Wynik zapisany!";
 
   }catch(error){
     message.textContent="Błąd zapisu: "+error.message;
@@ -1380,6 +961,57 @@ document.getElementById("saveButton").addEventListener("click",async()=>{
 document.getElementById("logoutButton").addEventListener("click",async()=>{
   await signOut(auth);
 });
+
+
+// MENU BOCZNE I WIDOKI
+const menuToggle=document.getElementById("menuToggle");
+const sideMenu=document.getElementById("sideMenu");
+const menuOverlay=document.getElementById("menuOverlay");
+const menuClose=document.getElementById("menuClose");
+const homeMain=document.querySelector("main");
+const views={history:document.getElementById("historyView"),teams:document.getElementById("teamsView"),team:document.getElementById("teamView"),info:document.getElementById("infoView")};
+let currentView="home";
+function openMenu(open){sideMenu.classList.toggle("open",open);menuOverlay.classList.toggle("open",open);menuToggle.setAttribute("aria-expanded",String(open));sideMenu.setAttribute("aria-hidden",String(!open));}
+function showView(view){currentView=view;homeMain.style.display=view==="home"?"block":"none";Object.entries(views).forEach(([key,node])=>node.classList.toggle("active",key===view));document.querySelectorAll(".menu-link").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));openMenu(false);window.scrollTo({top:0,behavior:"smooth"});}
+menuToggle.addEventListener("click",()=>openMenu(true));menuClose.addEventListener("click",()=>openMenu(false));menuOverlay.addEventListener("click",()=>openMenu(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openMenu(false)});
+document.querySelectorAll(".menu-link").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.view)));
+document.querySelectorAll("[data-go-home]").forEach(btn=>btn.addEventListener("click",()=>showView("home")));
+document.querySelector("[data-go-teams]").addEventListener("click",()=>showView("teams"));
+
+// ODLICZANIE DO STARTU — czas polski (CET, UTC+1).
+const tournamentStart=new Date("2026-12-19T14:00:00+01:00").getTime();
+function updateCountdown(){const el=document.getElementById("countdownTime");const diff=tournamentStart-Date.now();if(diff<=0){el.textContent="TURNIEJ ROZPOCZĘTY";return;}const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);el.textContent=`${days}D  ${String(hours).padStart(2,"0")}H  ${String(mins).padStart(2,"0")}M  ${String(secs).padStart(2,"0")}S`;}
+updateCountdown();setInterval(updateCountdown,1000);
+
+// PODIUM, PROFILE DRUŻYNY I LISTA DRUŻYN.
+const podium=document.getElementById("podium");
+const teamsList=document.getElementById("teamsList");
+const palette=[
+ {color:"#f2d18b",border:"#92784d",bg:"#2b261d",glow:"#e4c17b30"},
+ {color:"#d9b3c9",border:"#80677f",bg:"#292131",glow:"#d9b3c930"},
+ {color:"#c5a9df",border:"#796794",bg:"#252036",glow:"#c5a9df28"},
+ {color:"#afa9df",border:"#6d6997",bg:"#202137",glow:"#afa9df20"},
+ {color:"#9daedb",border:"#617394",bg:"#1d2638",glow:"#9daedb1c"},
+ {color:"#8daed0",border:"#526e8c",bg:"#1a2938",glow:"#8daed018"}
+];
+let latestSorted=[];
+function sortedTeams(data){return [...teams].sort((a,b)=>(Number(data[b])||0)-(Number(data[a])||0));}
+function openTeamProfile(team){const rank=latestSorted.indexOf(team)+1;document.getElementById("profileName").textContent=team;document.getElementById("profileMeta").textContent=`MIEJSCE: ${rank||"—"}  ·  PUNKTY: ${Number(scores[team])||0}`;showView("team");}
+function renderPodiumAndTeams(data){latestSorted=sortedTeams(data);podium.innerHTML="";latestSorted.slice(0,3).forEach((team,index)=>{const c=palette[index];const card=document.createElement("button");card.type="button";card.className="podium-card";card.style.cssText=`--p-color:${c.color};--p-border:${c.border};--p-bg:${c.bg};--p-glow:${c.glow};width:100%;margin:0;font-family:Rajdhani,sans-serif;letter-spacing:0;text-transform:none`;const place=document.createElement("div");place.className="podium-place";place.textContent=["Ⅰ","Ⅱ","Ⅲ"][index];const name=document.createElement("div");name.className="podium-team";name.textContent=team;const points=document.createElement("div");points.className="podium-score";points.textContent=`${Number(data[team])||0} PTS`;card.append(place,name,points);card.addEventListener("click",()=>openTeamProfile(team));podium.appendChild(card);});
+ teamsList.innerHTML="";latestSorted.forEach((team,index)=>{const card=document.createElement("button");card.type="button";card.className="menu-link";card.style.cssText="margin:0;text-align:left";card.textContent=`${String(index+1).padStart(2,"0")}  ${team}  ·  ${Number(data[team])||0} pkt`;card.addEventListener("click",()=>openTeamProfile(team));teamsList.appendChild(card);});}
+// Uzupełnij kliknięcia w istniejących wierszach tabeli.
+rows.addEventListener("click",e=>{const row=e.target.closest(".team-row");if(row){const team=row.querySelector(".team-name")?.textContent;if(team)openTeamProfile(team);}});
+rows.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const row=e.target.closest(".team-row");if(row){e.preventDefault();const team=row.querySelector(".team-name")?.textContent;if(team)openTeamProfile(team);}}});
+const originalRenderScores=renderScores;
+renderScores=function(){originalRenderScores();renderPodiumAndTeams(scores);rows.querySelectorAll(".team-row").forEach(row=>{row.tabIndex=0;row.setAttribute("role","button");row.setAttribute("aria-label",`Otwórz profil ${row.querySelector(".team-name")?.textContent||"drużyny"}`);});};
+// Pierwsze renderowanie po pobraniu danych zostanie wywołane przez listener wyników.
+
+// HISTORIA ZMIAN PUNKTACJI.
+const historyList=document.getElementById("historyList");
+const historyQuery=query(collection(db,"tournament_history"),orderBy("changedAt","desc"),limit(50));
+onSnapshot(historyQuery,snapshot=>{historyList.innerHTML="";if(snapshot.empty){historyList.innerHTML='<div class="status">Historia wyników jest jeszcze pusta.</div>';return;}snapshot.forEach(item=>{const d=item.data();const card=document.createElement("div");card.className="history-item";const team=document.createElement("div");team.className="history-team";team.textContent=d.team||"Nieznana drużyna";const change=document.createElement("div");change.className="history-change";change.textContent=`${Number(d.oldScore)||0} → ${Number(d.newScore)||0} PKT`;const date=document.createElement("div");date.className="history-date";const stamp=d.changedAt?.toDate?d.changedAt.toDate():null;date.textContent=stamp?stamp.toLocaleString("pl-PL"):"Zapisano przed chwilą";card.append(team,change,date);historyList.appendChild(card);});},error=>{historyList.textContent="Nie udało się pobrać historii: "+error.message;console.error(error);});
+
 </script>
 
 </body>
