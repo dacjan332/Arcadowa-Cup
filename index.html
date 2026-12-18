@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<link rel="icon" type="image/png" href="favicon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arcadowa Cup</title>
@@ -886,6 +885,26 @@ footer{
   font-size:17px
 }
 
+.roster-player-link{
+  display:block;
+  text-decoration:none;
+  cursor:pointer;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+
+.roster-player-link:hover{
+  color:#e7f6ff;
+  border-color:#79cfff;
+  background:linear-gradient(100deg,#12304b,#171c3a);
+  box-shadow:0 0 18px #65caff25;
+  transform:translateX(4px);
+}
+
+.roster-player-link:focus-visible{
+  outline:2px solid #8bdcff;
+  outline-offset:3px;
+}
+
 .info-copy{
   color:#b4c5e4;
   font-size:18px;
@@ -1466,6 +1485,17 @@ const teamRosters = {
   "F.I.T.F": ["Juicy J", "TILTIRL", "Mlezy"]
 };
 
+// RIOT ID ZAWODNIKÓW — KOLEJNOŚĆ ODPOWIADA SKŁADOM POWYŻEJ
+
+const teamRiotIds = {
+  "Serdeczny Smile": ["afera67#2137", "sushone yapco#gej", "zakolAK47#dziad"],
+  "Parafia Kota P": ["Gonsior#Eli", "Koziox#EUNE", "Niebieskowłosa#2126"],
+  "Rice Team": ["Rudi#20264", "KittiKittsune#EUNE", "Neathpeak#CATH"],
+  "Cyrk Bez Klaunów": ["MenagerCyrku#cyrk", "Tashkmaru#EUNE", "Alolan Xardas#Nekro"],
+  "HZEiP": ["kisnger#eune", "gangsta virus#cne", "cigan#9157"],
+  "F.I.T.F": ["Juicy J#BBL", "TILTIRL#EUNE", "Mlezy#EUNE"]
+};
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -1844,10 +1874,20 @@ function openTeamProfile(team){
 
   (teamRosters[team]||[]).forEach((nickname,index)=>{
 
-    const slot=document.createElement("div");
+    const slot=document.createElement("a");
+    const riotId=(teamRiotIds[team]||[])[index]||"";
+    const separator=riotId.lastIndexOf("#");
+    const gameName=separator>=0?riotId.slice(0,separator):riotId;
+    const tagLine=separator>=0?riotId.slice(separator+1):"";
+    const opggId=`${gameName}-${tagLine}`;
 
-    slot.className="roster-slot";
-    slot.textContent=`ZAWODNIK ${index+1}  ·  ${nickname}`;
+    slot.className="roster-slot roster-player-link";
+    slot.textContent=`ZAWODNIK ${index+1}  ·  ${nickname} ↗`;
+    slot.href=`https://op.gg/lol/summoners/eune/${encodeURIComponent(opggId)}`;
+    slot.target="_blank";
+    slot.rel="noopener noreferrer";
+    slot.title=`Otwórz profil OP.GG: ${riotId}`;
+    slot.setAttribute("aria-label",`Otwórz profil OP.GG zawodnika ${nickname} (${riotId}) w nowej karcie`);
 
     rosterContainer.appendChild(slot);
 
