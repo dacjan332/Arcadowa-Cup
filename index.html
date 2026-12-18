@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -29,11 +30,203 @@ body{
   overflow-x:hidden;
 }
 
+/* NOWE MAGICZNE TŁO */
+
+.arcane-bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 0% 50%,#263b8520,transparent 38%),
+    radial-gradient(ellipse at 100% 50%,#7536a522,transparent 38%);
+}
+
+.arcane-bg:before{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  opacity:.45;
+  background:
+    radial-gradient(circle at 15% 30%,#477cff20 0,transparent 20%),
+    radial-gradient(circle at 85% 60%,#a05aff20 0,transparent 22%),
+    radial-gradient(circle at 50% 100%,#285dba12 0,transparent 35%);
+  animation:ambientGlow 12s ease-in-out infinite alternate;
+}
+
+.arcane-bg:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.45;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%,#9dcaff 50%,transparent 100%),
+    radial-gradient(2px 2px at 30% 70%,#a98cff 50%,transparent 100%),
+    radial-gradient(1px 1px at 60% 25%,#8bdfff 50%,transparent 100%),
+    radial-gradient(2px 2px at 80% 80%,#c3a0ff 50%,transparent 100%),
+    radial-gradient(1px 1px at 90% 15%,#8bdfff 50%,transparent 100%),
+    radial-gradient(2px 2px at 45% 45%,#a98cff 50%,transparent 100%),
+    radial-gradient(1px 1px at 20% 90%,#8bdfff 50%,transparent 100%);
+  background-size:350px 350px;
+  animation:particles 25s linear infinite;
+}
+
+.portal{
+  position:absolute;
+  width:min(34vw,440px);
+  height:min(34vw,440px);
+  min-width:220px;
+  min-height:220px;
+  top:50%;
+  border-radius:50%;
+  transform:translateY(-50%);
+  opacity:.55;
+  filter:blur(.2px);
+}
+
+.portal.left{
+  left:-230px;
+  background:radial-gradient(circle,
+    transparent 38%,
+    #4b8aff08 40%,
+    #4b8aff24 43%,
+    #4b8aff08 47%,
+    transparent 58%);
+  box-shadow:
+    0 0 45px #397aff20,
+    inset 0 0 45px #397aff15;
+  animation:portalPulse 8s ease-in-out infinite;
+}
+
+.portal.right{
+  right:-230px;
+  background:radial-gradient(circle,
+    transparent 38%,
+    #a36aff08 40%,
+    #a36aff28 43%,
+    #a36aff08 47%,
+    transparent 58%);
+  box-shadow:
+    0 0 45px #a36aff20,
+    inset 0 0 45px #a36aff15;
+  animation:portalPulse 9s ease-in-out infinite reverse;
+}
+
+.portal:before{
+  content:"";
+  position:absolute;
+  inset:12%;
+  border:1px solid #79aaff30;
+  border-radius:50%;
+  box-shadow:
+    0 0 20px #619aff20,
+    inset 0 0 20px #619aff15;
+  animation:portalRotate 35s linear infinite;
+}
+
+.portal.right:before{
+  border-color:#c19aff35;
+  animation-direction:reverse;
+}
+
+.portal:after{
+  content:"";
+  position:absolute;
+  inset:25%;
+  border:1px dashed #91bdff25;
+  border-radius:50%;
+  animation:portalRotate 45s linear infinite;
+}
+
+.portal.right:after{
+  border-color:#c19aff30;
+}
+
+.rune-ring{
+  position:absolute;
+  width:160px;
+  height:160px;
+  border:1px solid #7baaff20;
+  border-radius:50%;
+  box-shadow:
+    0 0 20px #619aff12,
+    inset 0 0 20px #619aff10;
+  opacity:.45;
+}
+
+.rune-ring.one{
+  left:7%;
+  top:18%;
+  animation:portalRotate 55s linear infinite;
+}
+
+.rune-ring.two{
+  right:8%;
+  bottom:12%;
+  width:220px;
+  height:220px;
+  border-color:#b18aff20;
+  animation:portalRotate 65s linear infinite reverse;
+}
+
+.arcane-line{
+  position:absolute;
+  height:1px;
+  width:35%;
+  opacity:.25;
+  background:linear-gradient(90deg,transparent,#6eabff,transparent);
+  filter:blur(.5px);
+}
+
+.arcane-line.one{
+  top:25%;
+  left:-5%;
+  transform:rotate(25deg);
+  animation:lineGlow 8s ease-in-out infinite;
+}
+
+.arcane-line.two{
+  bottom:25%;
+  right:-5%;
+  transform:rotate(-25deg);
+  background:linear-gradient(90deg,transparent,#b18aff,transparent);
+  animation:lineGlow 10s ease-in-out infinite reverse;
+}
+
+@keyframes ambientGlow{
+  from{transform:scale(1) translateY(0)}
+  to{transform:scale(1.12) translateY(-25px)}
+}
+
+@keyframes particles{
+  from{transform:translateY(0)}
+  to{transform:translateY(-350px)}
+}
+
+@keyframes portalPulse{
+  0%,100%{opacity:.35;scale:1}
+  50%{opacity:.7;scale:1.07}
+}
+
+@keyframes portalRotate{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+@keyframes lineGlow{
+  0%,100%{opacity:.1}
+  50%{opacity:.4}
+}
+
+/* DELIKATNA SIATKA W TLE */
+
 body:before{
   content:"";
   position:fixed;
   inset:0;
   pointer-events:none;
+  z-index:1;
   background-image:
     linear-gradient(#5b8fff08 1px,transparent 1px),
     linear-gradient(90deg,#5b8fff08 1px,transparent 1px);
@@ -49,13 +242,15 @@ body:before{
   filter:blur(120px);
   opacity:.12;
   pointer-events:none;
-  z-index:-1;
+  z-index:0;
 }
 
 .glow.blue{background:#087dff;top:-180px;left:-180px}
 .glow.purple{background:#873cff;right:-180px;top:300px}
 
 main{
+  position:relative;
+  z-index:2;
   width:min(900px,94%);
   margin:auto;
   padding:55px 0 70px;
@@ -111,21 +306,13 @@ h1 span{
 }
 
 @keyframes titleWave{
-  0%,100%{
-    transform:translateY(0);
-  }
-  50%{
-    transform:translateY(-9px);
-  }
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-9px)}
 }
 
 @keyframes titleColors{
-  0%{
-    background-position:0% 50%;
-  }
-  100%{
-    background-position:300% 50%;
-  }
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
 }
 
 .subtitle{
@@ -146,11 +333,12 @@ h1 span{
 
 .panel{
   position:relative;
-  background:linear-gradient(145deg,#131d33,#0d1426);
+  background:linear-gradient(145deg,#131d33f2,#0d1426f2);
   border:1px solid #354969;
   border-radius:14px;
   padding:24px;
-  box-shadow:0 15px 45px #0005;
+  box-shadow:0 15px 45px #0007;
+  backdrop-filter:blur(8px);
 }
 
 .section-heading{
@@ -231,7 +419,6 @@ h2{
   );
 
   box-shadow:0 0 12px var(--glow-color);
-
   animation:enter .5s ease both;
 
   transition:
@@ -324,14 +511,8 @@ h2{
 }
 
 @keyframes enter{
-  from{
-    opacity:0;
-    transform:translateY(9px);
-  }
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
 .status{
@@ -434,6 +615,17 @@ footer{
 </head>
 
 <body>
+
+<!-- DEKORACJE TŁA -->
+<div class="arcane-bg">
+  <div class="portal left"></div>
+  <div class="portal right"></div>
+  <div class="rune-ring one"></div>
+  <div class="rune-ring two"></div>
+  <div class="arcane-line one"></div>
+  <div class="arcane-line two"></div>
+</div>
+
 <div class="glow blue"></div>
 <div class="glow purple"></div>
 
@@ -515,7 +707,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyArfjDZLtgiDaXjo9iLfaVet7diEp_goeo",
+  apiKey: "AIzaSyArfjDZLtgiDaXJo9iLfaVet7diEp_goeo",
   authDomain: "arcadowa-cup.firebaseapp.com",
   projectId: "arcadowa-cup",
   storageBucket: "arcadowa-cup.firebasestorage.app",
