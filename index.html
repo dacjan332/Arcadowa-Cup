@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -75,46 +74,48 @@ header{
   margin-bottom:20px;
 }
 
-/* TYTUŁ – POWOLNA ZMIANA KOLORÓW I FALOWANIE */
+/* TYTUŁ – FALOWANIE I PŁYNNA ZMIANA KOLORÓW */
 
 h1{
   display:inline-block;
+  position:relative;
   font-family:Orbitron,sans-serif;
   font-size:clamp(34px,8vw,72px);
   font-weight:900;
   letter-spacing:3px;
   line-height:1.2;
   margin:0;
+  color:#ffffff;
+  animation:titleWave 3s ease-in-out infinite;
+}
 
+h1 span{
+  display:inline-block;
   background:linear-gradient(
-    100deg,
-    #65dfff 0%,
-    #a69aff 25%,
-    #e2d9ff 50%,
-    #a69aff 75%,
-    #65dfff 100%
+    90deg,
+    #55dfff,
+    #9c83ff,
+    #e8caff,
+    #6d9cff,
+    #55dfff
   );
-
   background-size:300% 100%;
   background-position:0% 50%;
-
+  color:transparent;
+  -webkit-text-fill-color:transparent;
   -webkit-background-clip:text;
   background-clip:text;
-  -webkit-text-fill-color:transparent;
-
-  filter:drop-shadow(0 0 13px #728cff66);
-
-  animation:
-    titleWave 4s ease-in-out infinite,
-    titleColors 12s ease-in-out infinite;
+  animation:titleColors 8s linear infinite;
+  filter:drop-shadow(0 0 12px #8295ff88);
+  will-change:background-position;
 }
 
 @keyframes titleWave{
   0%,100%{
-    transform:translateY(0) scale(1);
+    transform:translateY(0);
   }
   50%{
-    transform:translateY(-7px) scale(1.015);
+    transform:translateY(-9px);
   }
 }
 
@@ -122,11 +123,8 @@ h1{
   0%{
     background-position:0% 50%;
   }
-  50%{
-    background-position:100% 50%;
-  }
   100%{
-    background-position:0% 50%;
+    background-position:300% 50%;
   }
 }
 
@@ -226,7 +224,6 @@ h2{
   border:1px solid var(--border);
   border-left:3px solid var(--accent);
   border-radius:9px;
-
   background:linear-gradient(
     100deg,
     var(--background),
@@ -428,11 +425,6 @@ footer{
 }
 
 @media(prefers-reduced-motion:reduce){
-  h1{
-    animation:none!important;
-    background-position:50% 50%;
-  }
-
   *,*:before,*:after{
     transition:none!important;
     scroll-behavior:auto!important;
@@ -448,7 +440,7 @@ footer{
 <main>
 <header>
   <div class="eyebrow">✦ THE ARENA CHAMPIONSHIP ✦</div>
-  <h1>ARCADOWA CUP</h1>
+  <h1><span>ARCADOWA CUP</span></h1>
   <div class="subtitle">LEAGUE OF LEGENDS · ARENA</div>
   <div class="header-line"></div>
 </header>
@@ -506,12 +498,14 @@ footer{
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
 import {
   getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 import {
   getFirestore,
   doc,
@@ -544,6 +538,7 @@ const teams = [
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
 const standingsRef = doc(db,"tournament","standings");
 
 let scores = {};
@@ -602,6 +597,7 @@ onSnapshot(standingsRef,snapshot=>{
 
   renderScores();
   status.textContent="WYNIKI SYNCHRONIZOWANE NA ŻYWO";
+
 },error=>{
   status.textContent="BŁĄD POŁĄCZENIA Z BAZĄ DANYCH";
   console.error(error);
@@ -624,9 +620,11 @@ onAuthStateChanged(auth,async user=>{
           updatedAt:new Date().toISOString()
         });
       }
+
     }catch(error){
       message.textContent="Błąd inicjalizacji: "+error.message;
     }
+
   }else{
     loginForm.classList.remove("hidden");
     adminPanel.classList.add("hidden");
@@ -642,6 +640,7 @@ document.getElementById("loginButton").addEventListener("click",async()=>{
       document.getElementById("email").value.trim(),
       document.getElementById("password").value
     );
+
   }catch(error){
     message.textContent="Nie udało się zalogować. Sprawdź dane logowania.";
   }
@@ -667,6 +666,7 @@ document.getElementById("saveButton").addEventListener("click",async()=>{
     });
 
     message.textContent="Wynik zapisany!";
+
   }catch(error){
     message.textContent="Błąd zapisu: "+error.message;
   }
@@ -676,5 +676,6 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
   await signOut(auth);
 });
 </script>
+
 </body>
 </html>
