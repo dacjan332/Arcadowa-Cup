@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcadowa Cup — Ranking Aren</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080b13;--panel:#101725;--panel2:#151f30;--line:#25334a;--muted:#91a0b8;--text:#f4f7ff;--cyan:#54e6ff;--pink:#ff4fc8;--gold:#ffd36a;--green:#62e6a5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b3150 0%,transparent 48%),linear-gradient(180deg,#0b1120,#080b13 70%);color:var(--text);font-family:Inter,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wrap{width:min(1100px,calc(100% - 32px));margin:auto;position:relative;padding:36px 0 55px}
+header{text-align:center;padding:18px 0 34px}
+.eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--cyan);font-weight:800}
+.logo{font:900 clamp(48px,9vw,92px)/.95 'Barlow Condensed',Impact,sans-serif;letter-spacing:2px;margin:12px 0 8px;text-transform:uppercase;background:linear-gradient(100deg,#fff 8%,#8df3ff 35%,#d1a5ff 62%,#fff 88%);background-size:220% auto;color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 0 18px #54e6ff45);animation:shine 5s linear infinite,float 3.5s ease-in-out infinite}
+@keyframes shine{to{background-position:220% center}}@keyframes float{50%{transform:translateY(-4px)}}
+.logo-line{width:180px;height:2px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),transparent);box-shadow:0 0 15px #54e6ff80}
+.subtitle{color:var(--muted);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.section-title{font:800 25px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.live{display:inline-flex;align-items:center;gap:8px;color:#a8f7d0;font-size:11px;font-weight:800;letter-spacing:1.5px;border:1px solid #2b795c;background:#10251f;padding:8px 12px;border-radius:99px}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green);animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.35}}
+.card{background:linear-gradient(145deg,#131e30ed,#0d1421f2);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 60px #0005}
+.table-head,.team-row{display:grid;grid-template-columns:78px 1fr 140px 150px;align-items:center;gap:12px;padding:0 24px}
+.table-head{height:48px;background:#ffffff06;color:#8091aa;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.team-row{min-height:79px;border-top:1px solid #ffffff0b;transition:background .2s,transform .2s}
+.team-row:hover{background:#ffffff08}
+.rank{font:800 26px 'Barlow Condensed',sans-serif;color:#7f91ac}
+.team{display:flex;align-items:center;gap:14px;min-width:0}
+.emblem{width:40px;height:40px;flex:0 0 40px;border-radius:11px;display:grid;place-items:center;font:800 17px 'Barlow Condensed',sans-serif;color:#d9faff;background:linear-gradient(145deg,#1d4860,#172238);border:1px solid #3c728b;box-shadow:inset 0 0 18px #54e6ff14}
+.team-name{font-weight:750;font-size:14px;overflow-wrap:anywhere}
+.points{font:800 25px 'Barlow Condensed',sans-serif;color:#fff;text-align:center}
+.points small{font:600 10px Inter,sans-serif;color:var(--muted);margin-left:4px}
+.status{justify-self:end;font-size:10px;color:#a5b4ca;letter-spacing:1px;text-transform:uppercase}
+.team-row:first-of-type .rank{color:var(--gold);text-shadow:0 0 16px #ffd36a55}
+.team-row:first-of-type .emblem{border-color:#b78a3e;background:linear-gradient(145deg,#59431e,#202235);color:#ffe7a4}
+.team-row:nth-of-type(2) .rank{color:#c6d5e8}.team-row:nth-of-type(3) .rank{color:#d99b72}
+.controls{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.mini{width:30px;height:30px;border:1px solid #34445c;background:#172337;color:#dce9ff;border-radius:8px;font-size:17px;cursor:pointer;transition:.18s}
+.mini:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+.edit-btn{border:1px solid #31516b;background:#102436;color:#a8eaff;padding:8px 12px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;letter-spacing:.5px}
+.edit-btn:hover{background:#17364d;border-color:var(--cyan)}
+.panel{margin-top:22px;padding:22px 24px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.panel-title{font:800 23px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.panel-desc{font-size:12px;color:var(--muted);margin-top:4px}
+.form-grid{display:grid;grid-template-columns:1.5fr 1fr auto;gap:12px;align-items:end}
+label{display:block;color:#9eacc2;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 8px}
+select,input{width:100%;height:44px;background:#0a1220;border:1px solid #30415a;border-radius:9px;color:#f3f7ff;padding:0 12px;font:600 13px Inter;outline:none}
+select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #54e6ff15}
+.primary{height:44px;padding:0 19px;border:0;border-radius:9px;background:linear-gradient(100deg,#4adcf5,#8b9cff);color:#07111d;font-weight:900;font-size:12px;letter-spacing:.7px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 22px #54e6ff25;transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.secondary{height:38px;padding:0 13px;border:1px solid #3a4960;border-radius:8px;background:#172235;color:#bdcbe0;font-size:11px;font-weight:800;cursor:pointer}
+.secondary:hover{border-color:#8293ac;color:#fff}
+.footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;color:#71819a;font-size:11px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#142b2a;border:1px solid #367e68;color:#b8f5d9;padding:12px 18px;border-radius:10px;font-size:12px;font-weight:700;transition:.25s;pointer-events:none;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){.wrap{width:min(100% - 20px,1100px);padding-top:20px}.table-head,.team-row{grid-template-columns:40px 1fr 76px;gap:8px;padding:0 12px}.table-head .status-head,.team-row .controls{display:none}.team-row{min-height:72px}.team-name{font-size:12px}.emblem{width:34px;height:34px;flex-basis:34px}.points{font-size:22px}.points small{display:none}.form-grid{grid-template-columns:1fr 1fr}.form-grid .form-action{grid-column:1/-1}.primary{width:100%}.panel{padding:18px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">League of Legends · Arena Tournament</div>
+  <h1 class="logo">Arcadowa Cup</h1>
+  <div class="logo-line"></div>
+  <div class="subtitle">Walka o dominację zaczyna się tutaj</div>
+</header>
+
+<div class="topline">
+  <div class="section-title">Tabela turniejowa</div>
+  <div class="live"><span class="dot"></span> RANKING NA ŻYWO</div>
+</div>
+
+<section class="card" aria-label="Tabela punktacji drużyn">
+  <div class="table-head">
+    <div>Miejsce</div><div>Drużyna</div><div style="text-align:center">Punkty</div><div class="status-head" style="text-align:right">Szybka edycja</div>
+  </div>
+  <div id="rows"></div>
+</section>
+
+<section class="card panel">
+  <div class="panel-head">
+    <div><div class="panel-title">Panel punktacji</div><div class="panel-desc">Wybierz drużynę i ustaw jej wynik. Zmiany zapisują się automatycznie.</div></div>
+    <button class="secondary" id="reset">Resetuj wyniki</button>
+  </div>
+  <div class="form-grid">
+    <div><label for="teamSelect">Drużyna</label><select id="teamSelect"></select></div>
+    <div><label for="scoreInput">Nowa liczba punktów</label><input id="scoreInput" type="number" min="0" step="1" value="0"></div>
+    <div class="form-action"><button class="primary" id="save">ZAPISZ PUNKTY</button></div>
+  </div>
+</section>
+<div class="footer"><span>ARCADOWA CUP <span id="year"></span> · ARENA</span><span>Wyniki przechowywane lokalnie w tej przeglądarce</span></div>
+</div>
+<div class="toast" id="toast">Wynik został zapisany</div>
+<script>
+const teams = ["Serdeczny Smile","Parafia Kota P","Rice Team","Cyrk Bez Klaunów","HZEiP","F.I.T.F"];
+const initials = ["SS","PK","RT","CB","HZ","FT"];
+const storageKey = "arcadowaCupScores_v1";
+let scores = {};
+try { scores = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch(e) { scores = {}; }
+teams.forEach(t => { if (!Number.isFinite(scores[t]) || scores[t] < 0) scores[t] = 0; });
+const rows = document.getElementById("rows");
+const select = document.getElementById("teamSelect");
+document.getElementById("year").textContent = new Date().getFullYear();
+teams.forEach((t,i)=>{const o=document.createElement("option");o.value=t;o.textContent=t;select.appendChild(o);});
+function persist(){localStorage.setItem(storageKey,JSON.stringify(scores));}
+function showToast(message="Wynik został zapisany"){const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),1900);}
+function render(){
+  const sorted=[...teams].sort((a,b)=>scores[b]-scores[a] || teams.indexOf(a)-teams.indexOf(b));
+  rows.innerHTML="";
+  sorted.forEach((team,index)=>{
+    const original=teams.indexOf(team);
+    const row=document.createElement("div");row.className="team-row";
+    const rank=document.createElement("div");rank.className="rank";rank.textContent=String(index+1).padStart(2,"0");
+    const info=document.createElement("div");info.className="team";
+    const emblem=document.createElement("div");emblem.className="emblem";emblem.textContent=initials[original];
+    const name=document.createElement("div");name.className="team-name";name.textContent=team;
+    info.append(emblem,name);
+    const pts=document.createElement("div");pts.className="points";pts.textContent=scores[team];const small=document.createElement("small");small.textContent="PKT";pts.append(small);
+    const controls=document.createElement("div");controls.className="controls";
+    const minus=document.createElement("button");minus.className="mini";minus.type="button";minus.textContent="−";minus.title="Odejmij 1 punkt";minus.onclick=()=>change(team,-1);
+    const plus=document.createElement("button");plus.className="mini";plus.type="button";plus.textContent="+";plus.title="Dodaj 1 punkt";plus.onclick=()=>change(team,1);
+    const edit=document.createElement("button");edit.className="edit-btn";edit.type="button";edit.textContent="EDYTUJ";edit.onclick=()=>{select.value=team;document.getElementById("scoreInput").value=scores[team];document.getElementById("scoreInput").focus();document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"center"});};
+    controls.append(minus,plus,edit);
+    row.append(rank,info,pts,controls);rows.appendChild(row);
+  });
+}
+function change(team,delta){scores[team]=Math.max(0,scores[team]+delta);persist();render();showToast(delta>0?"Dodano 1 punkt":"Odjęto 1 punkt");}
+document.getElementById("save").addEventListener("click",()=>{
+  const team=select.value;const value=Number(document.getElementById("scoreInput").value);
+  if(!Number.isFinite(value)||value<0||!Number.isInteger(value)){showToast("Wpisz poprawną liczbę całkowitą");return;}
+  scores[team]=value;persist();render();showToast("Zapisano punkty: "+team);
+});
+select.addEventListener("change",()=>{document.getElementById("scoreInput").value=scores[select.value];});
+document.getElementById("reset").addEventListener("click",()=>{
+  if(!confirm("Czy na pewno wyzerować punkty wszystkich drużyn?"))return;
+  teams.forEach(t=>scores[t]=0);persist();render();document.getElementById("scoreInput").value=0;showToast("Wyniki zostały wyzerowane");
+});
+render();
+</script>
+</body>
+</html>
