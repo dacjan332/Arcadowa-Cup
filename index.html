@@ -3,117 +3,434 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arcadowa Cup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--blue:#00d9ff;--purple:#9b4dff;--bg:#060914}
+:root{
+  --bg:#080c19;
+  --panel:#10182b;
+  --text:#eaf2ff;
+  --muted:#8292b5;
+  --blue:#54cfff;
+  --purple:#a98aff;
+}
+
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#17204a 0%,#090d20 42%,#040610 100%);color:#eaf4ff;font-family:'Rajdhani',sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#3c66ff0b 1px,transparent 1px),linear-gradient(90deg,#3c66ff0b 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-1}
-.ambient{position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(110px);opacity:.16;pointer-events:none;animation:float 12s ease-in-out infinite alternate;z-index:-1}
-.a1{background:#087dff;top:-180px;left:-180px}
-.a2{background:#9b24ff;right:-200px;top:300px;animation-delay:-5s}
-.a3{background:#00d9ff;bottom:-300px;left:30%;animation-delay:-8s}
-@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
-main{width:min(920px,94%);margin:auto;padding:45px 0 70px}
-header{text-align:center;margin:15px 0 48px;position:relative}
-.eyebrow{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:7px;color:#7f9bce;margin-bottom:18px}
-h1{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(36px,8vw,76px);letter-spacing:clamp(1px,1vw,7px);line-height:1.15;margin:0;background:linear-gradient(100deg,#67eaff 5%,#fff 28%,#a78bff 53%,#4ccfff 75%,#fff);background-size:250% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 5s linear infinite;filter:drop-shadow(0 0 16px #387dff99)}
-@keyframes shine{to{background-position:250% center}}
-.subtitle{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:5px;color:#91a9d5;margin-top:17px}
-.header-line{width:180px;height:2px;margin:25px auto;background:linear-gradient(90deg,transparent,#00d9ff,#9b4dff,transparent);box-shadow:0 0 15px #00bfff}
-.panel{background:linear-gradient(145deg,#111a31e8,#090e20ed);border:1px solid #5878b84a;border-radius:15px;padding:24px;position:relative;box-shadow:0 15px 55px #0008,inset 0 0 30px #182e5a22;backdrop-filter:blur(12px)}
-.panel:before{content:"";position:absolute;inset:-1px;border-radius:15px;padding:1px;background:linear-gradient(120deg,#00d9ff66,transparent 35%,#9b4dff66);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}
-.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:10px}
-h2{font-family:Orbitron,sans-serif;font-size:16px;letter-spacing:2px;margin:0;color:#d9e8ff}
-.live{font-family:Orbitron,sans-serif;font-size:9px;color:#65ffc5;letter-spacing:1px;display:flex;align-items:center;gap:7px}
-.dot{width:7px;height:7px;background:#65ffc5;border-radius:50%;box-shadow:0 0 10px #65ffc5;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{opacity:.3;box-shadow:0 0 2px #65ffc5}}
-.table-head{display:grid;grid-template-columns:55px 1fr 100px;padding:0 16px 12px;color:#7187b3;font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:2px}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,#17294c 0%,transparent 55%),
+    linear-gradient(145deg,#080c19,#0a1020 55%,#090b18);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(#5b8fff08 1px,transparent 1px),
+    linear-gradient(90deg,#5b8fff08 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+
+.glow{
+  position:fixed;
+  width:400px;
+  height:400px;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.12;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.glow.blue{background:#087dff;top:-180px;left:-180px}
+.glow.purple{background:#873cff;right:-180px;top:300px}
+
+main{
+  width:min(900px,94%);
+  margin:auto;
+  padding:55px 0 70px;
+}
+
+header{
+  text-align:center;
+  margin-bottom:48px;
+}
+
+.eyebrow{
+  font-family:Orbitron,sans-serif;
+  font-size:10px;
+  letter-spacing:6px;
+  color:#829dc9;
+  margin-bottom:20px;
+}
+
+h1{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(34px,8vw,72px);
+  font-weight:900;
+  letter-spacing:3px;
+  line-height:1.2;
+  margin:0;
+  background:linear-gradient(100deg,#64dfff,#e4e9ff 45%,#ad91ff);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  filter:drop-shadow(0 0 12px #477fff55);
+}
+
+.subtitle{
+  margin-top:17px;
+  font-family:Orbitron,sans-serif;
+  font-size:10px;
+  letter-spacing:5px;
+  color:#91a9d5;
+}
+
+.header-line{
+  width:150px;
+  height:2px;
+  margin:25px auto 0;
+  background:linear-gradient(90deg,transparent,#50cfff,#a477ff,transparent);
+  box-shadow:0 0 10px #50cfff55;
+}
+
+.panel{
+  position:relative;
+  background:linear-gradient(145deg,#131d33,#0d1426);
+  border:1px solid #354969;
+  border-radius:14px;
+  padding:24px;
+  box-shadow:0 15px 45px #0005;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:23px;
+}
+
+h2{
+  font-family:Orbitron,sans-serif;
+  font-size:15px;
+  letter-spacing:2px;
+  color:#dce9ff;
+  margin:0;
+}
+
+.live{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:Orbitron,sans-serif;
+  font-size:9px;
+  letter-spacing:1px;
+  color:#7ee5bd;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#68dfac;
+  box-shadow:0 0 8px #68dfac;
+}
+
+.table-head{
+  display:grid;
+  grid-template-columns:55px 1fr 90px;
+  padding:0 15px 12px;
+  font-family:Orbitron,sans-serif;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#8395b8;
+}
+
 .table-head span:last-child{text-align:right}
-#rows{display:flex;flex-direction:column;gap:10px}
-.team-row{--c:#4d9eff;--glow:#267bff;display:grid;grid-template-columns:55px 1fr 100px;align-items:center;min-height:72px;padding:10px 16px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:10px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 13%,#0a1021),#10182b 75%);position:relative;overflow:hidden;animation:appear .6s both;transition:transform .35s,border-color .35s,box-shadow .35s}
-.team-row:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--c) 15%,transparent),transparent 75%);transform:translateX(-110%);animation:sweep 6s ease-in-out infinite}
-.team-row:after{content:"";position:absolute;left:0;top:12%;bottom:12%;width:3px;background:var(--c);box-shadow:0 0 13px var(--glow);border-radius:5px}
-@keyframes sweep{0%,65%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}
-@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.team-row:hover{transform:translateX(5px);box-shadow:0 0 24px color-mix(in srgb,var(--glow) 35%,transparent);border-color:var(--c)}
-.rank{font-family:Orbitron,sans-serif;font-weight:900;font-size:20px;color:var(--c);text-shadow:0 0 12px var(--glow)}
-.team-name{font-size:21px;font-weight:700;letter-spacing:1px;color:#edf5ff;position:relative}
-.score{font-family:Orbitron,sans-serif;font-weight:800;font-size:21px;text-align:right;color:var(--c);text-shadow:0 0 13px var(--glow);position:relative;transition:transform .3s}
-.team-row:nth-child(1){--c:#ffe58a;--glow:#ffbd35;background:linear-gradient(100deg,#79551c3d,#181a2b 75%);box-shadow:0 0 27px #ffbd352b,inset 0 0 20px #ffbd3510;animation:appear .6s both,goldpulse 3s ease-in-out infinite}
-.team-row:nth-child(2){--c:#a8eaff;--glow:#36cfff;box-shadow:0 0 20px #36cfff22;animation-delay:.08s}
-.team-row:nth-child(3){--c:#d0a1ff;--glow:#a34cff;box-shadow:0 0 20px #a34cff20;animation-delay:.16s}
-.team-row:nth-child(4){--c:#648cff;--glow:#3568ff;animation-delay:.24s}
-.team-row:nth-child(5){--c:#54d9ff;--glow:#00baff;animation-delay:.32s}
-.team-row:nth-child(6){--c:#aa83ff;--glow:#8444ff;animation-delay:.40s}
-@keyframes goldpulse{50%{box-shadow:0 0 38px #ffbd3540,inset 0 0 24px #ffbd351c}}
-.status{text-align:center;color:#7187b3;font-size:13px;margin-top:17px;letter-spacing:1px}
+
+#rows{
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+
+.team-row{
+  --accent:#64aaff;
+  --border:#315b91;
+  --background:#14243c;
+  display:grid;
+  grid-template-columns:55px 1fr 90px;
+  align-items:center;
+  min-height:70px;
+  padding:12px 15px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-left:3px solid var(--accent);
+  border-radius:9px;
+  background:linear-gradient(100deg,var(--background),#111a2d);
+  box-shadow:0 0 13px color-mix(in srgb,var(--accent) 12%,transparent);
+  animation:enter .5s ease both;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+
+.team-row:hover{
+  transform:translateX(4px);
+  box-shadow:0 0 20px color-mix(in srgb,var(--accent) 23%,transparent);
+}
+
+.team-row:nth-child(1){
+  --accent:#ffe09a;
+  --border:#947542;
+  --background:#302817;
+  box-shadow:0 0 19px #e6b95a22;
+}
+.team-row:nth-child(2){
+  --accent:#9ce8ff;
+  --border:#397c9d;
+  --background:#12283a;
+}
+.team-row:nth-child(3){
+  --accent:#c5a2ff;
+  --border:#7551a7;
+  --background:#211b37;
+}
+.team-row:nth-child(4){
+  --accent:#779dff;
+  --border:#405caa;
+  --background:#151f3b;
+}
+.team-row:nth-child(5){
+  --accent:#65d5ed;
+  --border:#347c91;
+  --background:#122934;
+}
+.team-row:nth-child(6){
+  --accent:#a88bff;
+  --border:#684c9b;
+  --background:#211a34;
+}
+
+.rank{
+  font-family:Orbitron,sans-serif;
+  font-size:19px;
+  font-weight:900;
+  color:var(--accent);
+  text-shadow:0 0 9px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+
+.team-name{
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.5px;
+  color:#edf3ff;
+}
+
+.score{
+  font-family:Orbitron,sans-serif;
+  font-size:19px;
+  font-weight:800;
+  text-align:right;
+  color:var(--accent);
+  text-shadow:0 0 9px color-mix(in srgb,var(--accent) 40%,transparent);
+  transition:transform .25s ease;
+}
+
+@keyframes enter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.status{
+  text-align:center;
+  color:#8292b5;
+  font-size:13px;
+  margin-top:18px;
+  letter-spacing:1px;
+}
+
 .admin{margin-top:24px}
 .admin h2{margin-bottom:20px}
-input,select{width:100%;padding:13px 14px;margin:7px 0;background:#080e1d;border:1px solid #33476e;border-radius:7px;color:#fff;font-family:Rajdhani,sans-serif;font-size:17px;outline:none}
-input:focus,select:focus{border-color:#00cfff;box-shadow:0 0 12px #00cfff35}
-label{color:#8da5d0;font-size:13px}
-button{padding:12px 19px;border:1px solid #4d9dff;border-radius:7px;background:linear-gradient(100deg,#155ac0,#7135c4);color:white;font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:1px;cursor:pointer;margin:8px 6px 0 0;transition:.25s;box-shadow:0 0 15px #397bff40}
-button:hover{transform:translateY(-2px);box-shadow:0 0 23px #6d64ff80;filter:brightness(1.2)}
-button.secondary{background:#202b43;border-color:#53617b}
-#message{color:#ffaaaa;font-size:14px;margin-top:12px}
+
+input,select{
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  background:#080f20;
+  border:1px solid #394d70;
+  border-radius:7px;
+  color:white;
+  font-family:Rajdhani,sans-serif;
+  font-size:17px;
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:#64cfff;
+  box-shadow:0 0 10px #64cfff30;
+}
+
+label{
+  color:#9aafd4;
+  font-size:13px;
+}
+
+button{
+  padding:12px 19px;
+  border:1px solid #557fc7;
+  border-radius:7px;
+  background:linear-gradient(100deg,#2259a5,#6543a8);
+  color:white;
+  font-family:Orbitron,sans-serif;
+  font-size:10px;
+  letter-spacing:1px;
+  cursor:pointer;
+  margin:8px 6px 0 0;
+  transition:transform .2s,filter .2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.18);
+}
+
+button.secondary{
+  background:#26334c;
+  border-color:#53617b;
+}
+
+#message{
+  color:#ffaaaa;
+  font-size:14px;
+  margin-top:12px;
+}
+
 .hidden{display:none!important}
-footer{text-align:center;margin-top:30px;font-family:Orbitron,sans-serif;font-size:9px;letter-spacing:3px;color:#4b6088}
-@media(max-width:550px){main{padding-top:25px}.panel{padding:15px}.table-head,.team-row{grid-template-columns:38px 1fr 70px;padding-left:10px;padding-right:10px}.team-name{font-size:17px}.score{font-size:16px}.rank{font-size:16px}.section-heading h2{font-size:12px}.live{font-size:8px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+footer{
+  text-align:center;
+  margin-top:30px;
+  font-family:Orbitron,sans-serif;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#52688e;
+}
+
+@media(max-width:550px){
+  main{padding-top:30px}
+  .panel{padding:15px}
+  .table-head,.team-row{
+    grid-template-columns:40px 1fr 70px;
+    padding-left:10px;
+    padding-right:10px;
+  }
+  .team-name{font-size:17px}
+  .rank,.score{font-size:16px}
+  h2{font-size:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="ambient a1"></div><div class="ambient a2"></div><div class="ambient a3"></div>
+<div class="glow blue"></div>
+<div class="glow purple"></div>
+
 <main>
 <header>
-<div class="eyebrow">✦ THE ARENA CHAMPIONSHIP ✦</div>
-<h1>ARCADOWA CUP</h1>
-<div class="subtitle">LEAGUE OF LEGENDS · ARENA</div>
-<div class="header-line"></div>
+  <div class="eyebrow">✦ THE ARENA CHAMPIONSHIP ✦</div>
+  <h1>ARCADOWA CUP</h1>
+  <div class="subtitle">LEAGUE OF LEGENDS · ARENA</div>
+  <div class="header-line"></div>
 </header>
 
 <section class="panel">
-<div class="section-heading">
-<h2>◈ CLASSIFICATION</h2>
-<div class="live"><span class="dot"></span> LIVE SCORES</div>
-</div>
-<div class="table-head"><span>RANK</span><span>TEAM</span><span>SCORE</span></div>
-<div id="rows"><div class="status">Ładowanie wyników...</div></div>
-<div class="status" id="status">Łączenie z serwerem...</div>
+  <div class="section-heading">
+    <h2>◈ CLASSIFICATION</h2>
+    <div class="live"><span class="dot"></span> LIVE SCORES</div>
+  </div>
+
+  <div class="table-head">
+    <span>RANK</span>
+    <span>TEAM</span>
+    <span>SCORE</span>
+  </div>
+
+  <div id="rows">
+    <div class="status">Ładowanie wyników...</div>
+  </div>
+
+  <div class="status" id="status">Łączenie z serwerem...</div>
 </section>
 
 <section class="panel admin" id="loginPanel">
-<h2>◈ ADMIN CONTROL</h2>
-<div id="loginForm">
-<label for="email">ADRES E-MAIL</label>
-<input id="email" type="email" placeholder="Twój adres e-mail">
-<label for="password">HASŁO</label>
-<input id="password" type="password" placeholder="Hasło administratora">
-<button id="loginButton">ZALOGUJ SIĘ ↗</button>
-</div>
-<div id="adminPanel" class="hidden">
-<p style="color:#75e4ff">● ZALOGOWANO JAKO ADMINISTRATOR</p>
-<label for="teamSelect">WYBIERZ DRUŻYNĘ</label>
-<select id="teamSelect"></select>
-<label for="scoreInput">NOWA LICZBA PUNKTÓW</label>
-<input id="scoreInput" type="number" min="0" value="0">
-<button id="saveButton">ZAPISZ WYNIK ✓</button>
-<button id="logoutButton" class="secondary">WYLOGUJ</button>
-</div>
-<div id="message"></div>
+  <h2>◈ ADMIN CONTROL</h2>
+
+  <div id="loginForm">
+    <label for="email">ADRES E-MAIL</label>
+    <input id="email" type="email" placeholder="Twój adres e-mail">
+
+    <label for="password">HASŁO</label>
+    <input id="password" type="password" placeholder="Hasło administratora">
+
+    <button id="loginButton">ZALOGUJ SIĘ ↗</button>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+    <p style="color:#75e4ff">● ZALOGOWANO JAKO ADMINISTRATOR</p>
+
+    <label for="teamSelect">WYBIERZ DRUŻYNĘ</label>
+    <select id="teamSelect"></select>
+
+    <label for="scoreInput">NOWA LICZBA PUNKTÓW</label>
+    <input id="scoreInput" type="number" min="0" value="0">
+
+    <button id="saveButton">ZAPISZ WYNIK ✓</button>
+    <button id="logoutButton" class="secondary">WYLOGUJ</button>
+  </div>
+
+  <div id="message"></div>
 </section>
+
 <footer>ARCADOWA CUP · COMPETE BEYOND LIMITS</footer>
 </main>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, onSnapshot, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  onSnapshot,
+  setDoc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyArfjDZLtgiDaXjo9iLfaVet7diEp_goeo",
@@ -126,6 +443,7 @@ const firebaseConfig = {
 };
 
 const ADMIN_UID = "Y1IAeq7NScgBhpk8BEnY3ybCQvw2";
+
 const teams = [
   "Serdeczny Smile",
   "Parafia Kota P",
@@ -138,7 +456,7 @@ const teams = [
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const standingsRef = doc(db, "tournament", "standings");
+const standingsRef = doc(db,"tournament","standings");
 
 let scores = {};
 let isAdmin = false;
@@ -151,111 +469,122 @@ const adminPanel = document.getElementById("adminPanel");
 const teamSelect = document.getElementById("teamSelect");
 const scoreInput = document.getElementById("scoreInput");
 
-teams.forEach(team => {
-  const option = document.createElement("option");
-  option.value = team;
-  option.textContent = team;
+teams.forEach(team=>{
+  const option=document.createElement("option");
+  option.value=team;
+  option.textContent=team;
   teamSelect.appendChild(option);
 });
 
-function renderScores() {
-  rows.innerHTML = "";
-  const sorted = [...teams].sort((a,b) => (scores[b] || 0) - (scores[a] || 0));
+function renderScores(){
+  rows.innerHTML="";
 
-  sorted.forEach((team,index) => {
-    const tr = document.createElement("div");
-    tr.className = "team-row";
-    const rank = document.createElement("div");
-    rank.className = "rank";
-    const name = document.createElement("div");
-    name.className = "team-name";
-    const score = document.createElement("div");
-    score.className = "score";
+  const sorted=[...teams].sort((a,b)=>
+    (Number(scores[b])||0)-(Number(scores[a])||0)
+  );
 
-    rank.textContent = String(index + 1).padStart(2,"0");
-    name.textContent = team;
-    score.textContent = scores[team] || 0;
+  sorted.forEach((team,index)=>{
+    const tr=document.createElement("div");
+    tr.className="team-row";
+
+    const rank=document.createElement("div");
+    rank.className="rank";
+
+    const name=document.createElement("div");
+    name.className="team-name";
+
+    const score=document.createElement("div");
+    score.className="score";
+
+    rank.textContent=String(index+1).padStart(2,"0");
+    name.textContent=team;
+    score.textContent=Number(scores[team])||0;
 
     tr.append(rank,name,score);
     rows.appendChild(tr);
   });
 }
 
-onSnapshot(standingsRef, snapshot => {
-  if(snapshot.exists()) {
-    scores = snapshot.data().scores || {};
-  } else {
-    scores = Object.fromEntries(teams.map(team => [team,0]));
+onSnapshot(standingsRef,snapshot=>{
+  if(snapshot.exists()){
+    scores=snapshot.data().scores||{};
+  }else{
+    scores=Object.fromEntries(teams.map(team=>[team,0]));
   }
+
   renderScores();
-  status.textContent = "WYNIKI SYNCHRONIZOWANE NA ŻYWO";
-}, error => {
-  status.textContent = "BŁĄD POŁĄCZENIA Z BAZĄ DANYCH";
+  status.textContent="WYNIKI SYNCHRONIZOWANE NA ŻYWO";
+},error=>{
+  status.textContent="BŁĄD POŁĄCZENIA Z BAZĄ DANYCH";
   console.error(error);
 });
 
-onAuthStateChanged(auth, async user => {
-  isAdmin = !!user && user.uid === ADMIN_UID;
+onAuthStateChanged(auth,async user=>{
+  isAdmin=!!user&&user.uid===ADMIN_UID;
 
-  if(isAdmin) {
+  if(isAdmin){
     loginForm.classList.add("hidden");
     adminPanel.classList.remove("hidden");
-    message.textContent = "";
+    message.textContent="";
 
-    try {
-      const snapshot = await getDoc(standingsRef);
-      if(!snapshot.exists()) {
-        await setDoc(standingsRef, {
-          scores: Object.fromEntries(teams.map(team => [team,0])),
-          updatedAt: new Date().toISOString()
+    try{
+      const snapshot=await getDoc(standingsRef);
+
+      if(!snapshot.exists()){
+        await setDoc(standingsRef,{
+          scores:Object.fromEntries(teams.map(team=>[team,0])),
+          updatedAt:new Date().toISOString()
         });
       }
-    } catch(error) {
-      message.textContent = "Błąd inicjalizacji wyników: " + error.message;
+    }catch(error){
+      message.textContent="Błąd inicjalizacji: "+error.message;
     }
-  } else {
+  }else{
     loginForm.classList.remove("hidden");
     adminPanel.classList.add("hidden");
   }
 });
 
-document.getElementById("loginButton").addEventListener("click", async () => {
-  message.textContent = "";
-  try {
+document.getElementById("loginButton").addEventListener("click",async()=>{
+  message.textContent="";
+
+  try{
     await signInWithEmailAndPassword(
       auth,
       document.getElementById("email").value.trim(),
       document.getElementById("password").value
     );
-  } catch(error) {
-    message.textContent = "Nie udało się zalogować. Sprawdź dane logowania.";
+  }catch(error){
+    message.textContent="Nie udało się zalogować. Sprawdź dane logowania.";
   }
 });
 
-document.getElementById("saveButton").addEventListener("click", async () => {
-  if(!isAdmin) return;
+document.getElementById("saveButton").addEventListener("click",async()=>{
+  if(!isAdmin)return;
 
-  const team = teamSelect.value;
-  const value = Number(scoreInput.value);
+  const team=teamSelect.value;
+  const value=Number(scoreInput.value);
 
-  if(!Number.isInteger(value) || value < 0) {
-    message.textContent = "Wpisz prawidłową liczbę punktów.";
+  if(!Number.isInteger(value)||value<0){
+    message.textContent="Wpisz prawidłową liczbę punktów.";
     return;
   }
 
-  try {
-    const updatedScores = {...scores,[team]:value};
+  try{
+    const updatedScores={...scores,[team]:value};
+
     await setDoc(standingsRef,{
       scores:updatedScores,
       updatedAt:new Date().toISOString()
     });
-    message.textContent = "Wynik zapisany!";
-  } catch(error) {
-    message.textContent = "Błąd zapisu: " + error.message;
+
+    message.textContent="Wynik zapisany!";
+  }catch(error){
+    message.textContent="Błąd zapisu: "+error.message;
   }
 });
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
+document.getElementById("logoutButton").addEventListener("click",async()=>{
   await signOut(auth);
 });
 </script>
