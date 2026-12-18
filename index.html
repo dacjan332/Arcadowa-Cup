@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arcadowa Cup</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,8 +16,6 @@
   --panel:#10182b;
   --text:#eaf2ff;
   --muted:#8292b5;
-  --blue:#54cfff;
-  --purple:#a98aff;
 }
 
 *{box-sizing:border-box}
@@ -77,6 +76,8 @@ header{
   margin-bottom:20px;
 }
 
+/* ANIMOWANY TYTUŁ */
+
 h1{
   font-family:Orbitron,sans-serif;
   font-size:clamp(34px,8vw,72px);
@@ -84,11 +85,44 @@ h1{
   letter-spacing:3px;
   line-height:1.2;
   margin:0;
-  background:linear-gradient(100deg,#64dfff,#e4e9ff 45%,#ad91ff);
+
+  background:linear-gradient(
+    110deg,
+    #62dfff,
+    #a9a0ff,
+    #e2eaff,
+    #8c82ff,
+    #62dfff
+  );
+
+  background-size:250% 100%;
   color:transparent;
   background-clip:text;
   -webkit-background-clip:text;
+
   filter:drop-shadow(0 0 12px #477fff55);
+
+  animation:
+    titleWave 6s ease-in-out infinite,
+    titleColors 18s ease-in-out infinite;
+}
+
+@keyframes titleWave{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-5px);
+  }
+}
+
+@keyframes titleColors{
+  0%,100%{
+    background-position:0% 50%;
+  }
+  50%{
+    background-position:100% 50%;
+  }
 }
 
 .subtitle{
@@ -168,10 +202,13 @@ h2{
   gap:11px;
 }
 
+/* DRUŻYNY */
+
 .team-row{
-  --accent:#64aaff;
-  --border:#315b91;
-  --background:#14243c;
+  --accent:#668bdc;
+  --border:#405caa;
+  --background:#151f3b;
+
   display:grid;
   grid-template-columns:55px 1fr 90px;
   align-items:center;
@@ -179,50 +216,84 @@ h2{
   padding:12px 15px;
   position:relative;
   overflow:hidden;
+
   border:1px solid var(--border);
   border-left:3px solid var(--accent);
   border-radius:9px;
-  background:linear-gradient(100deg,var(--background),#111a2d);
-  box-shadow:0 0 13px color-mix(in srgb,var(--accent) 12%,transparent);
+
+  background:linear-gradient(
+    100deg,
+    var(--background),
+    #111a2d
+  );
+
+  box-shadow:0 0 12px var(--glow-color);
+
   animation:enter .5s ease both;
-  transition:transform .25s ease,box-shadow .25s ease;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+/* TOP 1 – ZŁOTO */
+
+.team-row:nth-child(1){
+  --accent:#ffe09a;
+  --border:#a98742;
+  --background:#302817;
+  --glow-color:#e6b95a22;
+}
+
+/* TOP 2 – LODOWY BŁĘKIT */
+
+.team-row:nth-child(2){
+  --accent:#b9eaff;
+  --border:#568eae;
+  --background:#172b3b;
+  --glow-color:#78d8ff1c;
+}
+
+/* TOP 3 – FIOLET */
+
+.team-row:nth-child(3){
+  --accent:#b99aff;
+  --border:#7656a9;
+  --background:#241c3b;
+  --glow-color:#a47aff19;
+}
+
+/* TOP 4 – NIEBIESKI */
+
+.team-row:nth-child(4){
+  --accent:#779de8;
+  --border:#4967a1;
+  --background:#19243a;
+  --glow-color:#628aff15;
+}
+
+/* TOP 5 – TURKUS */
+
+.team-row:nth-child(5){
+  --accent:#6bb9c8;
+  --border:#3c7883;
+  --background:#182c32;
+  --glow-color:#58b7c015;
+}
+
+/* TOP 6 – STONOWANY GRANAT */
+
+.team-row:nth-child(6){
+  --accent:#8290ad;
+  --border:#4d5a73;
+  --background:#202737;
+  --glow-color:#8498c00d;
 }
 
 .team-row:hover{
   transform:translateX(4px);
-  box-shadow:0 0 20px color-mix(in srgb,var(--accent) 23%,transparent);
-}
-
-.team-row:nth-child(1){
-  --accent:#ffe09a;
-  --border:#947542;
-  --background:#302817;
-  box-shadow:0 0 19px #e6b95a22;
-}
-.team-row:nth-child(2){
-  --accent:#9ce8ff;
-  --border:#397c9d;
-  --background:#12283a;
-}
-.team-row:nth-child(3){
-  --accent:#c5a2ff;
-  --border:#7551a7;
-  --background:#211b37;
-}
-.team-row:nth-child(4){
-  --accent:#779dff;
-  --border:#405caa;
-  --background:#151f3b;
-}
-.team-row:nth-child(5){
-  --accent:#65d5ed;
-  --border:#347c91;
-  --background:#122934;
-}
-.team-row:nth-child(6){
-  --accent:#a88bff;
-  --border:#684c9b;
-  --background:#211a34;
+  box-shadow:0 0 19px var(--glow-color);
 }
 
 .rank{
@@ -230,7 +301,7 @@ h2{
   font-size:19px;
   font-weight:900;
   color:var(--accent);
-  text-shadow:0 0 9px color-mix(in srgb,var(--accent) 45%,transparent);
+  text-shadow:0 0 8px var(--glow-color);
 }
 
 .team-name{
@@ -246,13 +317,19 @@ h2{
   font-weight:800;
   text-align:right;
   color:var(--accent);
-  text-shadow:0 0 9px color-mix(in srgb,var(--accent) 40%,transparent);
+  text-shadow:0 0 8px var(--glow-color);
   transition:transform .25s ease;
 }
 
 @keyframes enter{
-  from{opacity:0;transform:translateY(9px)}
-  to{opacity:1;transform:translateY(0)}
+  from{
+    opacity:0;
+    transform:translateY(9px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .status{
@@ -333,11 +410,13 @@ footer{
 @media(max-width:550px){
   main{padding-top:30px}
   .panel{padding:15px}
+
   .table-head,.team-row{
     grid-template-columns:40px 1fr 70px;
     padding-left:10px;
     padding-right:10px;
   }
+
   .team-name{font-size:17px}
   .rank,.score{font-size:16px}
   h2{font-size:12px}
