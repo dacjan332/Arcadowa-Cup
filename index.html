@@ -753,7 +753,7 @@ footer{
 
 <section class="view-page" id="teamView">
   <button class="page-back" data-go-teams>← POWRÓT DO DRUŻYN</button>
-  <div class="roster-card"><h2 id="profileName" class="page-title">DRUŻYNA</h2><div class="roster-meta" id="profileMeta"></div><div class="roster-slots"><div class="roster-slot">Zawodnik 1 — nick do uzupełnienia</div><div class="roster-slot">Zawodnik 2 — nick do uzupełnienia</div><div class="roster-slot">Zawodnik 3 — nick do uzupełnienia</div></div></div>
+  <div class="roster-card"><h2 id="profileName" class="page-title">DRUŻYNA</h2><div class="roster-meta" id="profileMeta"></div><div class="roster-slots" id="profileRoster"></div></div>
 </section>
 
 <section class="view-page" id="infoView">
@@ -806,6 +806,16 @@ const teams = [
   "HZEiP",
   "F.I.T.F"
 ];
+
+// SKŁADY DRUŻYN — NICKI ZAWODNIKÓW.
+const teamRosters = {
+  "Serdeczny Smile": ["afera67", "sushone yapco", "zakolAK47"],
+  "Parafia Kota P": ["Gonsior", "Koziox", "Niebieskowłosa"],
+  "Rice Team": ["Rudi", "KittiKittsune", "NeathPeak"],
+  "Cyrk Bez Klaunów": ["MenagerCyrku", "Tashkmaru", "Alolan Xardas"],
+  "HZEiP": ["Piszlu", "gangsta virus", "cigan"],
+  "F.I.T.F": ["Juicy J", "TILTIRL", "Mlezy"]
+};
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -997,7 +1007,22 @@ const palette=[
 ];
 let latestSorted=[];
 function sortedTeams(data){return [...teams].sort((a,b)=>(Number(data[b])||0)-(Number(data[a])||0));}
-function openTeamProfile(team){const rank=latestSorted.indexOf(team)+1;document.getElementById("profileName").textContent=team;document.getElementById("profileMeta").textContent=`MIEJSCE: ${rank||"—"}  ·  PUNKTY: ${Number(scores[team])||0}`;showView("team");}
+function openTeamProfile(team){
+  const rank=latestSorted.indexOf(team)+1;
+  document.getElementById("profileName").textContent=team;
+  document.getElementById("profileMeta").textContent=`MIEJSCE: ${rank||"—"}  ·  PUNKTY: ${Number(scores[team])||0}`;
+
+  const rosterContainer=document.getElementById("profileRoster");
+  rosterContainer.innerHTML="";
+  (teamRosters[team]||[]).forEach((nickname,index)=>{
+    const slot=document.createElement("div");
+    slot.className="roster-slot";
+    slot.textContent=`ZAWODNIK ${index+1}  ·  ${nickname}`;
+    rosterContainer.appendChild(slot);
+  });
+
+  showView("team");
+}
 function renderPodiumAndTeams(data){latestSorted=sortedTeams(data);podium.innerHTML="";latestSorted.slice(0,3).forEach((team,index)=>{const c=palette[index];const card=document.createElement("button");card.type="button";card.className="podium-card";card.style.cssText=`--p-color:${c.color};--p-border:${c.border};--p-bg:${c.bg};--p-glow:${c.glow};width:100%;margin:0;font-family:Rajdhani,sans-serif;letter-spacing:0;text-transform:none`;const place=document.createElement("div");place.className="podium-place";place.textContent=["Ⅰ","Ⅱ","Ⅲ"][index];const name=document.createElement("div");name.className="podium-team";name.textContent=team;const points=document.createElement("div");points.className="podium-score";points.textContent=`${Number(data[team])||0} PTS`;card.append(place,name,points);card.addEventListener("click",()=>openTeamProfile(team));podium.appendChild(card);});
  teamsList.innerHTML="";latestSorted.forEach((team,index)=>{const card=document.createElement("button");card.type="button";card.className="menu-link";card.style.cssText="margin:0;text-align:left";card.textContent=`${String(index+1).padStart(2,"0")}  ${team}  ·  ${Number(data[team])||0} pkt`;card.addEventListener("click",()=>openTeamProfile(team));teamsList.appendChild(card);});}
 // Uzupełnij kliknięcia w istniejących wierszach tabeli.
