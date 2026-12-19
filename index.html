@@ -1096,10 +1096,13 @@ footer{
   text-align:center;
 }
 
+/* ZMIANA: JEDNA KARTA W RZĘDZIE, ABY POMIEŚCIĆ DUŻE EMBLEMATY */
+
 .roster-slots{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
+  grid-template-columns:minmax(0,540px);
+  justify-content:center;
+  gap:20px;
 }
 
 .roster-slot{
@@ -1346,10 +1349,15 @@ footer{
   margin-bottom:8px;
 }
 
+/* ZMIANA: EMBLEMAT 4 RAZY WIĘKSZY */
+
 .player-rank-image{
-  width:125px;
-  height:125px;
+  width:500px;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:1/1;
   object-fit:contain;
+  flex-shrink:0;
   margin:0 auto 5px;
   filter:drop-shadow(0 0 15px var(--player-glow));
   animation:rankEmblemFloat 4s ease-in-out infinite;
@@ -1459,8 +1467,6 @@ footer{
   font-size:18px;
   line-height:1.55;
 }
-
-.info-copy strong{color:#e1ebff}
 
 /* ODLICZANIE */
 
@@ -1692,18 +1698,13 @@ body.page-entered .view-page{
 
 @media(max-width:700px){
   .roster-slots{
-    grid-template-columns:1fr;
-    max-width:380px;
+    grid-template-columns:minmax(0,1fr);
+    max-width:540px;
     margin:auto;
   }
 
   .player-card{
-    min-height:370px;
-  }
-
-  .player-rank-image{
-    width:120px;
-    height:120px;
+    min-height:390px;
   }
 }
 
@@ -1737,13 +1738,15 @@ body.page-entered .view-page{
   .roster-meta{font-size:9px}
 
   .player-card{
-    min-height:365px;
+    min-height:390px;
     padding:18px 15px;
   }
 
   .player-rank-image{
-    width:115px;
-    height:115px;
+    width:500px;
+    max-width:100%;
+    height:auto;
+    aspect-ratio:1/1;
   }
 
   .player-nickname{font-size:22px}
@@ -1756,8 +1759,10 @@ body.page-entered .view-page{
   .tile-name{font-size:19px}
 
   .player-rank-image{
-    width:108px;
-    height:108px;
+    width:500px;
+    max-width:100%;
+    height:auto;
+    aspect-ratio:1/1;
   }
 
   .player-rank-name{font-size:12px}
@@ -2447,17 +2452,23 @@ function createPlayerCard(team,nickname,index){
 
   });
 
-  /* EMBLEMAT RANGI */
+  /* EMBLEMAT RANG — TYLKO DLA GRACZY Z RANGĄ */
 
-  const emblem=document.createElement("img");
-  emblem.className="player-rank-image";
-  emblem.src=`rangi/emblem-${rankData.tier}.png`;
-  emblem.alt=`Emblemat rangi ${rankData.name}`;
-  emblem.loading="eager";
+  if(rankData.tier!=="unranked"){
 
-  emblem.onerror=()=>{
-    emblem.alt="Nie udało się załadować ikony rangi";
-  };
+    const emblem=document.createElement("img");
+    emblem.className="player-rank-image";
+    emblem.src=`rangi/emblem-${rankData.tier}.png`;
+    emblem.alt=`Emblemat rangi ${rankData.name}`;
+    emblem.loading="eager";
+
+    emblem.onerror=()=>{
+      emblem.alt="Nie udało się załadować ikony rangi";
+    };
+
+    card.appendChild(emblem);
+
+  }
 
   /* NAZWA RANGI */
 
@@ -2504,7 +2515,6 @@ function createPlayerCard(team,nickname,index){
 
   card.append(
     number,
-    emblem,
     rank,
     queue,
     divider,
