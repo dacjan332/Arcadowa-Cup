@@ -2804,8 +2804,6 @@ renderScores=function(){
 
 };
 
-renderComparison();
-
 /* HISTORIA ZMIAN PUNKTACJI */
 
 const historyList=document.getElementById("historyList");
@@ -2921,6 +2919,7 @@ function renderComparison(){
   const vs=document.createElement("div");vs.className="compare-vs";vs.textContent="VS";arena.append(renderCompareSide(a,"blue"),vs,renderCompareSide(b,"fire"));compareOutput.appendChild(arena);
 }
 document.getElementById("compareStart").addEventListener("click",renderComparison);
+renderComparison();
 
 /* ANIMOWANE WEJŚCIE NA STRONĘ */
 
