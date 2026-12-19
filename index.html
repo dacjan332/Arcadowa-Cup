@@ -827,7 +827,7 @@ footer{
   to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-/* HOLOGRAFICZNE WYKOŃCZENIE — BEZ NOWYCH ANIMACJI */
+/* HOLOGRAFICZNE WYKOŃCZENIE — BEZ ZMIAN DOTYCHCZASOWYCH ANIMACJI */
 
 .panel{
   border-color:#526b9a88;
@@ -1082,7 +1082,7 @@ footer{
 }
 
 .roster-card{
-  max-width:620px;
+  max-width:900px;
   margin:auto;
   padding:26px;
   border:1px solid #405b87;
@@ -1097,12 +1097,13 @@ footer{
   font-size:11px;
   letter-spacing:1px;
   margin-bottom:22px;
+  text-align:center;
 }
 
 .roster-slots{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
 }
 
 .roster-slot{
@@ -1114,22 +1115,168 @@ footer{
   font-size:17px;
 }
 
-.roster-player-link{
+/* NOWE KARTY HOLOGRAFICZNE ZAWODNIKÓW */
+
+.player-card{
+  --player-accent:#83cfff;
+  --player-glow:#4c9fff55;
+
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:0;
+  min-height:365px;
+  padding:20px 13px 17px;
+  overflow:hidden;
+  text-align:center;
+  border:1px solid #668acb88;
+  border-radius:13px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#668dff25,transparent 58%),
+    linear-gradient(145deg,#1a3150ed,#11152df5 70%,#1b1740ed);
+  box-shadow:
+    0 12px 30px #0005,
+    0 0 22px var(--player-glow),
+    inset 0 1px 0 #ffffff22;
+  opacity:0;
+  animation:playerCardReveal .75s cubic-bezier(.16,1,.3,1) forwards;
+  animation-delay:var(--card-delay,0s);
+}
+
+.player-card:nth-child(2){
+  --player-accent:#bba2ff;
+  --player-glow:#9872ff55;
+}
+
+.player-card:nth-child(3){
+  --player-accent:#75e4ff;
+  --player-glow:#55cfff55;
+}
+
+.player-card:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent 15%,#ffffff0c 40%,#a5caff20 50%,transparent 75%);
+  transform:translateX(-130%);
+  transition:transform .8s ease;
+}
+
+.player-card:hover:before{
+  transform:translateX(130%);
+}
+
+.player-card:after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:12%;
+  right:12%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--player-accent),transparent);
+  box-shadow:0 0 12px var(--player-accent);
+}
+
+.player-card:hover{
+  border-color:var(--player-accent);
+  box-shadow:
+    0 16px 35px #0007,
+    0 0 30px var(--player-glow),
+    inset 0 1px 0 #ffffff30;
+}
+
+@keyframes playerCardReveal{
+  0%{
+    opacity:0;
+    transform:translateY(35px) scale(.92);
+    filter:blur(8px);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+  }
+}
+
+.player-card-number{
+  align-self:flex-start;
+  font-family:Orbitron,sans-serif;
+  font-size:8px;
+  letter-spacing:2px;
+  color:#829fc9;
+  margin-bottom:9px;
+}
+
+.player-rank-image{
+  width:125px;
+  height:125px;
+  object-fit:contain;
+  margin:0 auto 7px;
+  filter:drop-shadow(0 0 13px var(--player-glow));
+}
+
+.player-rank-name{
+  font-family:Orbitron,sans-serif;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--player-accent);
+  text-shadow:0 0 12px var(--player-glow);
+  margin:3px 0 14px;
+}
+
+.player-divider{
+  width:75%;
+  height:1px;
+  margin:0 auto 13px;
+  background:linear-gradient(90deg,transparent,#8dbaff88,transparent);
+}
+
+.player-nickname{
+  font-size:21px;
+  font-weight:700;
+  line-height:1.1;
+  color:#f0f5ff;
+  overflow-wrap:anywhere;
+  margin-bottom:6px;
+}
+
+.player-riot-id{
+  font-family:Orbitron,sans-serif;
+  font-size:8px;
+  letter-spacing:.5px;
+  color:#829bc4;
+  overflow-wrap:anywhere;
+  margin-bottom:16px;
+}
+
+.player-opgg{
   display:block;
+  width:100%;
+  margin:auto 0 0;
+  padding:11px 8px;
+  border:1px solid #668dcb;
+  border-radius:6px;
+  background:linear-gradient(100deg,#174a7d,#49347d);
+  color:#eaf5ff;
+  font-family:Orbitron,sans-serif;
+  font-size:9px;
+  letter-spacing:1px;
   text-decoration:none;
-  cursor:pointer;
-  transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease;
+  box-shadow:0 0 14px #579dff20;
+  transition:transform .2s,filter .2s,box-shadow .2s;
 }
 
-.roster-player-link:hover{
-  color:#e7f6ff;
-  border-color:#79cfff;
-  background:linear-gradient(100deg,#12304b,#171c3a);
-  box-shadow:0 0 18px #65caff25;
-  transform:translateX(4px);
+.player-opgg:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.25);
+  box-shadow:0 0 20px #72baff55;
 }
 
-.roster-player-link:focus-visible{
+.player-opgg:focus-visible{
   outline:2px solid #8bdcff;
   outline-offset:3px;
 }
@@ -1370,6 +1517,23 @@ body.page-entered .view-page{
 
 /* RESPONSYWNOŚĆ */
 
+@media(max-width:700px){
+  .roster-slots{
+    grid-template-columns:1fr;
+    max-width:380px;
+    margin:auto;
+  }
+
+  .player-card{
+    min-height:340px;
+  }
+
+  .player-rank-image{
+    width:115px;
+    height:115px;
+  }
+}
+
 @media(max-width:550px){
   main{padding-top:30px}
   .panel{padding:15px}
@@ -1395,6 +1559,9 @@ body.page-entered .view-page{
   .teams-grid{grid-template-columns:1fr}
   .team-tile{min-height:125px}
   .podium-trophy{font-size:23px}
+
+  .roster-card{padding:17px 12px}
+  .roster-meta{font-size:9px}
 }
 
 @media(max-width:380px){
@@ -1639,6 +1806,46 @@ const teamRiotIds = {
   "Cyrk Bez Klaunów": ["MenagerCyrku#cyrk", "Tashkmaru#EUNE", "Alolan Xardas#Nekro"],
   "HZEiP": ["kisnger#eune", "gangsta virus#cne", "cigan#9157"],
   "F.I.T.F": ["Juicy J#BBL", "TILTIRL#EUNE", "Mlezy#EUNE"]
+};
+
+/* RANGI SOLO/DUO — UZUPEŁNIONE RĘCZNIE */
+
+const playerRanks = {
+  "Serdeczny Smile": [
+    {tier:"gold",name:"Gold I"},
+    {tier:"platinum",name:"Platinum I"},
+    {tier:"gold",name:"Gold III"}
+  ],
+
+  "Parafia Kota P": [
+    {tier:"emerald",name:"Emerald I"},
+    {tier:"emerald",name:"Emerald I"},
+    {tier:"emerald",name:"Emerald II"}
+  ],
+
+  "Rice Team": [
+    {tier:"bronze",name:"Bronze II"},
+    {tier:"unranked",name:"Unranked"},
+    {tier:"platinum",name:"Platinum IV"}
+  ],
+
+  "Cyrk Bez Klaunów": [
+    {tier:"emerald",name:"Emerald I"},
+    {tier:"unranked",name:"Unranked"},
+    {tier:"platinum",name:"Platinum IV"}
+  ],
+
+  "HZEiP": [
+    {tier:"unranked",name:"Unranked"},
+    {tier:"silver",name:"Silver III"},
+    {tier:"emerald",name:"Emerald III"}
+  ],
+
+  "F.I.T.F": [
+    {tier:"bronze",name:"Bronze I"},
+    {tier:"platinum",name:"Platinum IV"},
+    {tier:"silver",name:"Silver I"}
+  ]
 };
 
 const app = initializeApp(firebaseConfig);
@@ -2004,6 +2211,80 @@ function sortedTeams(data){
 
 }
 
+/* TWORZENIE HOLOGRAFICZNEJ KARTY ZAWODNIKA */
+
+function createPlayerCard(team,nickname,index){
+
+  const riotId=(teamRiotIds[team]||[])[index]||"";
+  const rankData=(playerRanks[team]||[])[index]||{
+    tier:"unranked",
+    name:"Unranked"
+  };
+
+  const separator=riotId.lastIndexOf("#");
+  const gameName=separator>=0?riotId.slice(0,separator):riotId;
+  const tagLine=separator>=0?riotId.slice(separator+1):"";
+  const opggId=`${gameName}-${tagLine}`;
+
+  const card=document.createElement("div");
+  card.className="player-card";
+  card.style.setProperty("--card-delay",`${index*0.22}s`);
+
+  const number=document.createElement("div");
+  number.className="player-card-number";
+  number.textContent=`PLAYER 0${index+1}`;
+
+  const emblem=document.createElement("img");
+  emblem.className="player-rank-image";
+  emblem.src=`rangi/emblem-${rankData.tier}.png`;
+  emblem.alt=`Emblemat rangi ${rankData.name}`;
+  emblem.loading="eager";
+
+  emblem.onerror=()=>{
+    emblem.alt="Nie udało się załadować ikony rangi";
+  };
+
+  const rank=document.createElement("div");
+  rank.className="player-rank-name";
+  rank.textContent=rankData.name.toUpperCase();
+
+  const divider=document.createElement("div");
+  divider.className="player-divider";
+
+  const name=document.createElement("div");
+  name.className="player-nickname";
+  name.textContent=nickname;
+
+  const riot=document.createElement("div");
+  riot.className="player-riot-id";
+  riot.textContent=riotId;
+
+  const opgg=document.createElement("a");
+  opgg.className="player-opgg";
+  opgg.textContent="OTWÓRZ PROFIL OP.GG ↗";
+  opgg.href=`https://op.gg/lol/summoners/eune/${encodeURIComponent(opggId)}`;
+  opgg.target="_blank";
+  opgg.rel="noopener noreferrer";
+  opgg.title=`Otwórz profil OP.GG: ${riotId}`;
+  opgg.setAttribute(
+    "aria-label",
+    `Otwórz profil OP.GG zawodnika ${nickname} (${riotId}) w nowej karcie`
+  );
+
+  card.append(
+    number,
+    emblem,
+    rank,
+    divider,
+    name,
+    riot,
+    opgg
+  );
+
+  return card;
+
+}
+
 function openTeamProfile(team){
 
   const rank=latestSorted.indexOf(team)+1;
@@ -2011,7 +2292,7 @@ function openTeamProfile(team){
   document.getElementById("profileName").textContent=team;
 
   document.getElementById("profileMeta").textContent=
-    `MIEJSCE: ${rank||"—"}  ·  PUNKTY: ${(Number(scores[team])||0).toLocaleString("pl-PL")}`;
+    `MIEJSCE: ${rank||"—"}  ·  PUNKTY: ${(Number(scores[team])||0).toLocaleString("pl-PL")}  ·  RANGI SOLO/DUO`;
 
   const rosterContainer=document.getElementById("profileRoster");
 
@@ -2019,23 +2300,9 @@ function openTeamProfile(team){
 
   (teamRosters[team]||[]).forEach((nickname,index)=>{
 
-    const slot=document.createElement("a");
-    const riotId=(teamRiotIds[team]||[])[index]||"";
-    const separator=riotId.lastIndexOf("#");
-    const gameName=separator>=0?riotId.slice(0,separator):riotId;
-    const tagLine=separator>=0?riotId.slice(separator+1):"";
-    const opggId=`${gameName}-${tagLine}`;
+    const card=createPlayerCard(team,nickname,index);
 
-    slot.className="roster-slot roster-player-link";
-    slot.textContent=nickname;
-
-    slot.href=`https://op.gg/lol/summoners/eune/${encodeURIComponent(opggId)}`;
-    slot.target="_blank";
-    slot.rel="noopener noreferrer";
-    slot.title=`Otwórz profil OP.GG: ${riotId}`;
-    slot.setAttribute("aria-label",`Otwórz profil OP.GG zawodnika ${nickname} (${riotId}) w nowej karcie`);
-
-    rosterContainer.appendChild(slot);
+    rosterContainer.appendChild(card);
 
   });
 
