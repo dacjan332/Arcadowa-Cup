@@ -909,28 +909,43 @@ footer{
   --tile-border:#655b91;
   --tile-bg:#201d35;
   --tile-glow:#a69aff22;
-
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  min-height:145px;
-  width:100%;
-  margin:0;
-  padding:17px;
-  overflow:hidden;
-  text-align:left;
-  border:1px solid var(--tile-border);
-  border-left:3px solid var(--tile-color);
-  border-radius:12px;
-  background:
-    linear-gradient(135deg,#ffffff0c,transparent 45%),
-    radial-gradient(ellipse at 100% 0%,var(--tile-glow),transparent 65%),
-    linear-gradient(145deg,var(--tile-bg),#10182b);
-  box-shadow:0 10px 24px #0004,0 0 18px var(--tile-glow),inset 0 1px 0 #ffffff16;
-  color:#edf3ff;
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease;
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:190px;width:100%;margin:0;padding:19px;overflow:hidden;text-align:left;
+  border:1px solid var(--tile-border);border-left:3px solid var(--tile-color);border-radius:15px;
+  background:radial-gradient(ellipse at 85% 0%,var(--tile-glow),transparent 58%),
+    linear-gradient(135deg,#ffffff10,transparent 42%),linear-gradient(145deg,var(--tile-bg),#10182b 78%);
+  box-shadow:0 13px 30px #0006,0 0 24px var(--tile-glow),inset 0 1px 0 #ffffff20;
+  color:#edf3ff;cursor:pointer;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,filter .28s ease;
 }
+.team-tile:before{content:"";position:absolute;inset:-45% -30%;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 25deg,transparent 0 30%,var(--tile-glow) 42%,transparent 55% 78%,#ffffff12 88%,transparent);
+  opacity:.75;animation:teamTileOrbit 18s linear infinite}
+.team-tile:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 15%,#ffffff16 48%,transparent 68%);
+  transform:translateX(-130%);transition:transform .85s ease}
+.team-tile:hover{transform:translateY(-6px) scale(1.015);filter:brightness(1.14);
+  border-color:var(--tile-color);box-shadow:0 19px 42px #0008,0 0 34px var(--tile-glow),inset 0 1px 0 #ffffff35}
+.team-tile:hover:after{transform:translateX(130%)}
+.team-tile>*{position:relative;z-index:1}
+.team-tile:nth-child(1){--tile-color:#f2d18b;--tile-border:#92784d;--tile-bg:#2b261d;--tile-glow:#e4c17b38}
+.team-tile:nth-child(2){--tile-color:#d9b3c9;--tile-border:#80677f;--tile-bg:#292131;--tile-glow:#d9b3c938}
+.team-tile:nth-child(3){--tile-color:#c5a9df;--tile-border:#796794;--tile-bg:#252036;--tile-glow:#c5a9df38}
+.team-tile:nth-child(4){--tile-color:#afa9df;--tile-border:#6d6997;--tile-bg:#202137;--tile-glow:#afa9df32}
+.team-tile:nth-child(5){--tile-color:#9daedb;--tile-border:#617394;--tile-bg:#1d2638;--tile-glow:#9daedb32}
+.team-tile:nth-child(6){--tile-color:#8daed0;--tile-border:#526e8c;--tile-bg:#1a2938;--tile-glow:#8daed032}
+@keyframes teamTileOrbit{to{transform:rotate(360deg)}}
+.tile-mark{position:absolute!important;right:13px;top:43px;z-index:0!important;font:900 78px Orbitron,sans-serif;color:var(--tile-color);opacity:.11;line-height:1;pointer-events:none}
+.tile-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tile-rank{font-family:Orbitron,sans-serif;font-size:10px;font-weight:900;letter-spacing:2px;color:var(--tile-color)}
+.tile-badge{padding:6px 9px;border:1px solid var(--tile-border);border-radius:6px;
+  background:#080d1a99;color:var(--tile-color);font-family:Orbitron,sans-serif;font-size:8px;letter-spacing:1px}
+.tile-name{position:relative;margin:23px 0 18px;font:900 clamp(17px,2.1vw,22px) Orbitron,sans-serif;
+  line-height:1.25;letter-spacing:.2px;overflow-wrap:anywhere;text-shadow:0 2px 15px #0009}
+.tile-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:13px;border-top:1px solid #ffffff25}
+.tile-score{font-family:Orbitron,sans-serif;font-size:13px;font-weight:900;color:var(--tile-color);text-shadow:0 0 12px var(--tile-glow)}
+.tile-open{color:#c1d2f2;font-family:Orbitron,sans-serif;font-size:8px;letter-spacing:1px}
+.teams-grid{gap:18px}
+@media(max-width:620px){.teams-grid{grid-template-columns:1fr;gap:13px}.team-tile{min-height:165px;padding:17px}.tile-name{margin:18px 0 15px}}
 
 .team-tile:nth-child(1){
   --tile-color:#f2d18b;
@@ -1871,7 +1886,7 @@ body.page-entered .view-page{
 @keyframes vsPulse{0%,100%{transform:scale(1);box-shadow:0 0 18px #a88aff66}50%{transform:scale(1.08);box-shadow:0 0 32px #a88affbb}}
 .compare-hint{text-align:center;color:#91a7ca;padding:20px 5px}
 @media(max-width:620px){.champions-hall{padding:20px 13px}.poll-options{grid-template-columns:1fr}.compare-arena{grid-template-columns:minmax(0,1fr);gap:12px}.compare-vs{width:48px;height:48px;margin:-3px 0}.compare-side{padding:15px 11px}.compare-selectors{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.champions-hall:before,.champions-hall:after,.champions-crown,.champions-main,.champions-place .medal,.compare-vs,.compare-side:before,.compare-side:after{animation:none!important}.poll-fill{transition:none!important}.compare-side,.champions-place{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.champions-hall:before,.champions-hall:after,.champions-crown,.champions-main,.champions-place .medal,.compare-vs,.compare-side:before,.compare-side:after{animation:none!important}.poll-fill{transition:none!important}.compare-side,.champions-place,.team-tile{transition:none!important}.team-tile:before{animation:none!important}}
 
 </style>
 </head>
@@ -2162,7 +2177,8 @@ const db = getFirestore(app);
 // Oddzielna sesja anonimowa dla ankiety — logowanie administratora jej nie zmienia.
 const pollApp = initializeApp(firebaseConfig,"arcadowa-poll");
 const pollAuth = getAuth(pollApp);
-const pollVotesRef = collection(db,"poll_votes");
+const pollDb = getFirestore(pollApp);
+const pollVotesRef = collection(pollDb,"poll_votes");
 const pollAuthReady = new Promise((resolve,reject)=>{
   const unsubscribe = onAuthStateChanged(pollAuth,async user=>{
     if(user){
@@ -2703,48 +2719,9 @@ function renderPodiumAndTeams(data){
   latestSorted=sortedTeams(data);
   renderChampionsHall(data);
 
-  podium.innerHTML="";
-
-  latestSorted.slice(0,3).forEach((team,index)=>{
-
-    const c=palette[index];
-
-    const card=document.createElement("button");
-
-    card.type="button";
-    card.className="podium-card";
-
-    card.style.cssText=
-      `--p-color:${c.color};--p-border:${c.border};--p-bg:${c.bg};--p-glow:${c.glow};width:100%;margin:0;font-family:Rajdhani,sans-serif;letter-spacing:0;text-transform:none`;
-
-    const trophy=document.createElement("span");
-    trophy.className="podium-trophy";
-    trophy.textContent=["🏆","🥈","🥉"][index];
-
-    const place=document.createElement("div");
-    place.className="podium-place";
-    place.textContent=["Ⅰ","Ⅱ","Ⅲ"][index];
-
-    const name=document.createElement("div");
-    name.className="podium-team";
-    name.textContent=team;
-
-    const points=document.createElement("div");
-    points.className="podium-score";
-    points.textContent=`${(Number(data[team])||0).toLocaleString("pl-PL")} PTS`;
-
-    const base=document.createElement("div");
-    base.className="podium-base";
-
-    card.append(trophy,place,name,points,base);
-
-    card.addEventListener("click",()=>{
-      openTeamProfile(team);
-    });
-
-    podium.appendChild(card);
-
-  });
+  // Stare, osobne podium TOP 1/2/3 zostało usunięte.
+  // Aktualne podium znajduje się wyłącznie w sekcji Hall of Champions.
+  podium.replaceChildren();
 
   teamsList.innerHTML="";
 
@@ -2756,6 +2733,17 @@ function renderPodiumAndTeams(data){
 
     card.type="button";
     card.className="team-tile";
+    card.style.setProperty("--tile-color",c.color);
+    card.style.setProperty("--tile-border",c.border);
+    card.style.setProperty("--tile-bg",c.bg);
+    card.style.setProperty("--tile-glow",c.glow);
+    card.setAttribute("aria-label",`Otwórz skład drużyny ${team}`);
+
+    const mark=document.createElement("span");
+    mark.className="tile-mark";
+    mark.setAttribute("aria-hidden","true");
+    mark.textContent=String(index+1).padStart(2,"0");
+    card.appendChild(mark);
 
     const top=document.createElement("div");
     top.className="tile-top";
