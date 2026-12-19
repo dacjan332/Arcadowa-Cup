@@ -1096,13 +1096,10 @@ footer{
   text-align:center;
 }
 
-/* ZMIANA: JEDNA KARTA W RZĘDZIE, ABY POMIEŚCIĆ DUŻE EMBLEMATY */
-
 .roster-slots{
   display:grid;
-  grid-template-columns:minmax(0,540px);
-  justify-content:center;
-  gap:20px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
 }
 
 .roster-slot{
@@ -1349,23 +1346,28 @@ footer{
   margin-bottom:8px;
 }
 
-/* ZMIANA: EMBLEMAT 4 RAZY WIĘKSZY */
+/* POWIĘKSZONY EMBLEMAT — 300 × 300 PX */
 
 .player-rank-image{
-  width:500px;
-  max-width:100%;
-  height:auto;
-  aspect-ratio:1/1;
+  position:absolute;
+  z-index:0;
+  top:34px;
+  left:50%;
+  width:300px;
+  height:300px;
+  max-width:none;
   object-fit:contain;
-  flex-shrink:0;
-  margin:0 auto 5px;
+  margin-left:-150px;
+  margin-top:0;
+  pointer-events:none;
   filter:drop-shadow(0 0 15px var(--player-glow));
+  opacity:.88;
   animation:rankEmblemFloat 4s ease-in-out infinite;
 }
 
 @keyframes rankEmblemFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-4px)}
+  0%,100%{margin-top:0}
+  50%{margin-top:-4px}
 }
 
 .player-rank-name{
@@ -1467,6 +1469,8 @@ footer{
   font-size:18px;
   line-height:1.55;
 }
+
+.info-copy strong{color:#e1ebff}
 
 /* ODLICZANIE */
 
@@ -1698,13 +1702,19 @@ body.page-entered .view-page{
 
 @media(max-width:700px){
   .roster-slots{
-    grid-template-columns:minmax(0,1fr);
-    max-width:540px;
+    grid-template-columns:1fr;
+    max-width:380px;
     margin:auto;
   }
 
   .player-card{
-    min-height:390px;
+    min-height:370px;
+  }
+
+  .player-rank-image{
+    width:300px;
+    height:300px;
+    margin-left:-150px;
   }
 }
 
@@ -1738,15 +1748,14 @@ body.page-entered .view-page{
   .roster-meta{font-size:9px}
 
   .player-card{
-    min-height:390px;
+    min-height:365px;
     padding:18px 15px;
   }
 
   .player-rank-image{
-    width:500px;
-    max-width:100%;
-    height:auto;
-    aspect-ratio:1/1;
+    width:300px;
+    height:300px;
+    margin-left:-150px;
   }
 
   .player-nickname{font-size:22px}
@@ -1759,10 +1768,9 @@ body.page-entered .view-page{
   .tile-name{font-size:19px}
 
   .player-rank-image{
-    width:500px;
-    max-width:100%;
-    height:auto;
-    aspect-ratio:1/1;
+    width:300px;
+    height:300px;
+    margin-left:-150px;
   }
 
   .player-rank-name{font-size:12px}
@@ -2452,11 +2460,13 @@ function createPlayerCard(team,nickname,index){
 
   });
 
-  /* EMBLEMAT RANG — TYLKO DLA GRACZY Z RANGĄ */
+  /* EMBLEMAT RANGI — BEZ EMBLEMATU DLA UNRANKED */
+
+  let emblem=null;
 
   if(rankData.tier!=="unranked"){
 
-    const emblem=document.createElement("img");
+    emblem=document.createElement("img");
     emblem.className="player-rank-image";
     emblem.src=`rangi/emblem-${rankData.tier}.png`;
     emblem.alt=`Emblemat rangi ${rankData.name}`;
@@ -2465,8 +2475,6 @@ function createPlayerCard(team,nickname,index){
     emblem.onerror=()=>{
       emblem.alt="Nie udało się załadować ikony rangi";
     };
-
-    card.appendChild(emblem);
 
   }
 
@@ -2513,7 +2521,7 @@ function createPlayerCard(team,nickname,index){
     `Otwórz profil OP.GG zawodnika ${nickname} (${riotId}) w nowej karcie`
   );
 
-  card.append(
+  const cardElements=[
     number,
     rank,
     queue,
@@ -2521,7 +2529,13 @@ function createPlayerCard(team,nickname,index){
     name,
     riot,
     opgg
-  );
+  ];
+
+  if(emblem){
+    cardElements.splice(1,0,emblem);
+  }
+
+  card.append(...cardElements);
 
   return card;
 
