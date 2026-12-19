@@ -1346,28 +1346,18 @@ footer{
   margin-bottom:8px;
 }
 
-/* POWIĘKSZONY EMBLEMAT — 300 × 300 PX */
-
 .player-rank-image{
-  position:absolute;
-  z-index:0;
-  top:34px;
-  left:50%;
-  width:300px;
-  height:300px;
-  max-width:none;
+  width:125px;
+  height:125px;
   object-fit:contain;
-  margin-left:-150px;
-  margin-top:0;
-  pointer-events:none;
+  margin:0 auto 5px;
   filter:drop-shadow(0 0 15px var(--player-glow));
-  opacity:.88;
   animation:rankEmblemFloat 4s ease-in-out infinite;
 }
 
 @keyframes rankEmblemFloat{
-  0%,100%{margin-top:0}
-  50%{margin-top:-4px}
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
 }
 
 .player-rank-name{
@@ -1712,9 +1702,8 @@ body.page-entered .view-page{
   }
 
   .player-rank-image{
-    width:300px;
-    height:300px;
-    margin-left:-150px;
+    width:120px;
+    height:120px;
   }
 }
 
@@ -1753,9 +1742,8 @@ body.page-entered .view-page{
   }
 
   .player-rank-image{
-    width:300px;
-    height:300px;
-    margin-left:-150px;
+    width:115px;
+    height:115px;
   }
 
   .player-nickname{font-size:22px}
@@ -1768,9 +1756,8 @@ body.page-entered .view-page{
   .tile-name{font-size:19px}
 
   .player-rank-image{
-    width:300px;
-    height:300px;
-    margin-left:-150px;
+    width:108px;
+    height:108px;
   }
 
   .player-rank-name{font-size:12px}
@@ -2460,23 +2447,17 @@ function createPlayerCard(team,nickname,index){
 
   });
 
-  /* EMBLEMAT RANGI — BEZ EMBLEMATU DLA UNRANKED */
+  /* EMBLEMAT RANGI */
 
-  let emblem=null;
+  const emblem=document.createElement("img");
+  emblem.className="player-rank-image";
+  emblem.src=`rangi/emblem-${rankData.tier}.png`;
+  emblem.alt=`Emblemat rangi ${rankData.name}`;
+  emblem.loading="eager";
 
-  if(rankData.tier!=="unranked"){
-
-    emblem=document.createElement("img");
-    emblem.className="player-rank-image";
-    emblem.src=`rangi/emblem-${rankData.tier}.png`;
-    emblem.alt=`Emblemat rangi ${rankData.name}`;
-    emblem.loading="eager";
-
-    emblem.onerror=()=>{
-      emblem.alt="Nie udało się załadować ikony rangi";
-    };
-
-  }
+  emblem.onerror=()=>{
+    emblem.alt="Nie udało się załadować ikony rangi";
+  };
 
   /* NAZWA RANGI */
 
@@ -2521,21 +2502,16 @@ function createPlayerCard(team,nickname,index){
     `Otwórz profil OP.GG zawodnika ${nickname} (${riotId}) w nowej karcie`
   );
 
-  const cardElements=[
+  card.append(
     number,
+    emblem,
     rank,
     queue,
     divider,
     name,
     riot,
     opgg
-  ];
-
-  if(emblem){
-    cardElements.splice(1,0,emblem);
-  }
-
-  card.append(...cardElements);
+  );
 
   return card;
 
