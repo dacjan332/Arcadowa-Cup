@@ -1780,6 +1780,66 @@ body.page-entered .view-page{
     opacity:1;
   }
 }
+
+/* HALL OF CHAMPIONS */
+.champions-hall{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 30px;padding:26px 22px 22px;border:1px solid #b9944e88;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#80602b55,transparent 58%),linear-gradient(145deg,#211d28f5,#101629f7 58%,#17152bf5);box-shadow:0 18px 55px #0009,0 0 35px #d6a64b18}
+.champions-hall:before{content:"";position:absolute;inset:-40% -20%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 35%,#f4d58b10 42%,transparent 50% 85%,#f4d58b0c 92%,transparent);animation:championsOrbit 24s linear infinite}
+@keyframes championsOrbit{to{transform:rotate(360deg)}}
+.champions-title{text-align:center;font:900 clamp(19px,4vw,30px) Orbitron,sans-serif;letter-spacing:clamp(2px,.7vw,6px);color:#f6d98d;text-shadow:0 0 12px #f4cb6b99,0 0 30px #b8873c66;margin:0 0 5px}
+.champions-subtitle{text-align:center;font:700 9px Orbitron,sans-serif;letter-spacing:3px;color:#b9a477;margin-bottom:22px}
+.champions-main{position:relative;text-align:center;padding:19px 14px 22px;border:1px solid #e8c66b99;border-radius:15px;background:radial-gradient(ellipse at 50% 0%,#c9973b28,transparent 68%),linear-gradient(145deg,#33291b,#151a2b 75%);animation:championPulse 4s ease-in-out infinite}
+@keyframes championPulse{0%,100%{box-shadow:0 0 24px #e6b94a22}50%{box-shadow:0 0 42px #e6b94a66}}
+.champions-crown{font-size:clamp(42px,8vw,66px);filter:drop-shadow(0 0 16px #f4c95c99);animation:crownFloat 3s ease-in-out infinite}
+@keyframes crownFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.champions-label{font:800 9px Orbitron,sans-serif;letter-spacing:3px;color:#f1d48b;margin:8px 0}
+.champions-team{font:900 clamp(20px,4.5vw,34px) Orbitron,sans-serif;color:#fff0bd;text-shadow:0 0 18px #e4b54e88;overflow-wrap:anywhere;margin:7px 0}
+.champions-points{font:800 16px Orbitron,sans-serif;color:#e8c979}
+.champions-runnerups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+.champions-place{padding:17px 12px;border-radius:13px;text-align:center;background:linear-gradient(145deg,#22283a,#111827);border:1px solid var(--champion-border);box-shadow:0 0 22px var(--champion-glow)}
+.champions-place .medal{font-size:32px;display:block;margin-bottom:6px}
+.champions-place .place-label{font:800 9px Orbitron,sans-serif;letter-spacing:2px;color:var(--champion-color)}
+.champions-place .place-team{font-weight:800;font-size:clamp(13px,2.4vw,18px);margin:8px 0;overflow-wrap:anywhere;color:#f0f4ff}
+.champions-place .place-points{font:700 12px Orbitron,sans-serif;color:var(--champion-color)}
+.champions-empty{text-align:center;padding:25px 10px;color:#9eb0d0}
+.champions-click{cursor:pointer;width:100%;font:inherit;color:inherit;transition:transform .2s,filter .2s}
+.champions-click:hover{filter:brightness(1.16);transform:translateY(-2px)}
+#podium .podium-card:first-child{border-color:#e8c66b;box-shadow:0 0 32px #e8bd4c44}
+#podium .podium-card:first-child .podium-place{font-size:29px;color:#ffe08a}
+#podium .podium-card:first-child .podium-trophy{font-size:36px}
+#podium .podium-card:nth-child(2){border-color:#b9c9e2;box-shadow:0 0 24px #cbd9f033}
+#podium .podium-card:nth-child(3){border-color:#c78d65;box-shadow:0 0 24px #c78d6533}
+.poll-intro{text-align:center;color:#aebfdf;margin:-8px 0 22px}
+.poll-question{font:800 clamp(16px,3vw,23px) Orbitron,sans-serif;text-align:center;color:#e8d9ff;margin:8px 0 20px}
+.poll-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.poll-option{width:100%;min-height:58px;text-align:left;padding:13px 15px;border:1px solid #536a9d;border-radius:10px;background:linear-gradient(120deg,#192c4b,#191832);color:#eaf2ff;font:700 15px Rajdhani,sans-serif;transition:.2s}
+.poll-option:hover:not(:disabled){transform:translateY(-2px);border-color:#a8c8ff;box-shadow:0 0 20px #719dff33}
+.poll-option:disabled{opacity:.62;cursor:not-allowed}.poll-option.selected{border-color:#e8c66b;background:linear-gradient(120deg,#3b3020,#20213a)}
+.poll-status{text-align:center;min-height:24px;margin:13px 0;color:#a9d9ff;font-weight:700}
+.poll-results{display:grid;gap:12px;margin-top:20px}.poll-result{padding:12px 14px;border:1px solid #354c73;border-radius:10px;background:#0b1428aa}
+.poll-result-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-weight:700}
+.poll-result-top span:last-child{font:12px Orbitron,sans-serif;color:#c9d9ff;white-space:nowrap}
+.poll-track{height:10px;border-radius:20px;overflow:hidden;background:#050a16}.poll-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#4c79d8,#a27aff,#e5c46e);box-shadow:0 0 13px #8c8bff77;transition:width .8s}
+.poll-total{text-align:center;color:#9fb3d5;font:700 10px Orbitron,sans-serif;letter-spacing:1px;margin-top:14px}
+.compare-selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare-selectors label{display:grid;gap:7px;color:#a9c7f5;font:800 10px Orbitron,sans-serif;letter-spacing:1px}
+.compare-selectors select{width:100%;min-width:0;padding:12px;border:1px solid #526b9a;border-radius:8px;background:#0b1427;color:#eef4ff;font:600 15px Rajdhani,sans-serif}
+.compare-start{display:block;width:100%;margin-top:15px}.compare-output{margin-top:24px}
+.compare-arena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:10px;align-items:stretch}
+.compare-side{min-width:0;overflow:hidden;padding:18px 13px;border:1px solid var(--side-border);border-radius:14px;background:radial-gradient(ellipse at 50% 0%,var(--side-glow),transparent 65%),linear-gradient(160deg,var(--side-bg),#0b1120)}
+.compare-side.blue{--side-border:#4cbbef;--side-glow:#1b9edb38;--side-bg:#102b46}.compare-side.fire{--side-border:#ed7950;--side-glow:#e6532838;--side-bg:#3a1c20}
+.compare-team-name{text-align:center;font:900 clamp(13px,2.6vw,21px) Orbitron,sans-serif;overflow-wrap:anywhere;margin:0 0 7px}
+.compare-side.blue .compare-team-name{color:#9ee5ff;text-shadow:0 0 13px #42c7ff77}.compare-side.fire .compare-team-name{color:#ffc09c;text-shadow:0 0 13px #ff653d77}
+.compare-meta{text-align:center;color:#c5d5ed;font:700 10px Rajdhani,sans-serif;margin-bottom:15px}
+.compare-player{display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px;align-items:center;padding:9px 5px;border-top:1px solid #ffffff1b}
+.compare-emblem{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 8px #9dcaff55)}
+.compare-player-info{min-width:0}.compare-player-name{font-weight:800;font-size:14px;overflow-wrap:anywhere}.compare-player-rank{font-size:11px;color:#b7c8e4}
+.compare-stats{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff2a;text-align:center;color:#e4edff;font-weight:700;font-size:13px;line-height:1.8}
+.compare-vs{align-self:center;justify-self:center;z-index:2;width:58px;height:58px;display:grid;place-items:center;border:1px solid #b4a2ff;border-radius:50%;background:radial-gradient(circle,#553d89,#17152d 70%);font:900 17px Orbitron,sans-serif;color:#fff;box-shadow:0 0 24px #a88aff88;animation:vsPulse 1.8s ease-in-out infinite}
+@keyframes vsPulse{0%,100%{transform:scale(1);box-shadow:0 0 18px #a88aff66}50%{transform:scale(1.08);box-shadow:0 0 32px #a88affbb}}
+.compare-hint{text-align:center;color:#91a7ca;padding:20px 5px}
+@media(max-width:620px){.champions-hall{padding:20px 13px}.poll-options{grid-template-columns:1fr}.compare-arena{grid-template-columns:minmax(0,1fr);gap:12px}.compare-vs{width:48px;height:48px;margin:-3px 0}.compare-side{padding:15px 11px}.compare-selectors{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.champions-hall:before,.champions-crown,.champions-main,.compare-vs{animation:none!important}.poll-fill{transition:none!important}}
+
 </style>
 </head>
 
@@ -1827,10 +1887,11 @@ body.page-entered .view-page{
     <div class="live"><span class="dot"></span> LIVE SCORES</div>
   </div>
 
-  <div class="podium-heading">
-    <h3>🏆 HALL OF CHAMPIONS</h3>
-    <span>TOP 3</span>
-  </div>
+<section class="champions-hall" id="championsHall" aria-label="Hall of Champions — aktualne TOP 3">
+    <h2 class="champions-title">HALL OF CHAMPIONS</h2><div class="champions-subtitle">LIVE CHAMPIONSHIP LEADERS</div>
+    <div id="championsContent"><div class="champions-empty">Ładowanie aktualnego podium...</div></div>
+  </section>
+  <div class="podium-heading"><h3>🏆 PODIUM TOP 3</h3><span>LIVE</span></div>
 
   <div id="podium" aria-label="Podium TOP 3"></div>
 
@@ -1902,6 +1963,9 @@ body.page-entered .view-page{
   <button class="menu-link active" data-view="home">◈ WYNIKI</button>
   <button class="menu-link" data-view="history">◷ HISTORIA WYNIKÓW</button>
   <button class="menu-link" data-view="teams">♧ DRUŻYNY</button>
+  <button class="menu-link" data-view="home" data-scroll="championsHall">🏆 HALL OF CHAMPIONS</button>
+  <button class="menu-link" data-view="poll">✦ ANKIETA</button>
+  <button class="menu-link" data-view="compare">⚔ PORÓWNANIE DRUŻYN</button>
   <button class="menu-link" data-view="info">✦ INFORMACJE O TURNIEJU</button>
 
 </nav>
@@ -1933,6 +1997,18 @@ body.page-entered .view-page{
   </div>
 </section>
 
+<section class="view-page" id="pollView">
+  <button class="page-back" data-go-home>← POWRÓT DO WYNIKÓW</button><h2 class="page-title">✦ ANKIETA TURNIEJOWA</h2>
+  <div class="panel"><div class="poll-intro">Oddaj głos na drużynę, która Twoim zdaniem wygra Arcadowa Cup.</div>
+    <div class="poll-question">KTÓRA DRUŻYNA WYGRA ARCADOWA CUP?</div><div id="pollOptions" class="poll-options"></div>
+    <div id="pollStatus" class="poll-status" role="status">Ładowanie głosowania...</div><div id="pollResults" class="poll-results"></div><div id="pollTotal" class="poll-total"></div>
+  </div></section>
+<section class="view-page" id="compareView">
+  <button class="page-back" data-go-home>← POWRÓT DO WYNIKÓW</button><h2 class="page-title">⚔ PORÓWNANIE DRUŻYN</h2>
+  <div class="panel"><p class="poll-intro">Wybierz dwa zespoły i zobacz ich składy, rangi oraz aktualną pozycję w turnieju.</p>
+    <div class="compare-selectors"><label>DRUŻYNA NIEBIESKA<select id="compareTeamA"></select></label><label>DRUŻYNA OGNISTA<select id="compareTeamB"></select></label></div>
+    <button class="compare-start" id="compareStart">ROZPOCZNIJ PORÓWNANIE ⚔</button><div id="compareOutput" class="compare-output"><div class="compare-hint">Wybierz dwie różne drużyny, aby rozpocząć.</div></div>
+  </div></section>
 <section class="view-page" id="infoView">
   <button class="page-back" data-go-home>← POWRÓT DO WYNIKÓW</button>
   <h2 class="page-title">✦ INFORMACJE O TURNIEJU</h2>
@@ -1965,6 +2041,7 @@ import {
   query,
   orderBy,
   limit,
+  increment,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -2052,6 +2129,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const standingsRef = doc(db,"tournament","standings");
+const pollRef = doc(db,"tournament","poll");
 
 let scores = {};
 let isAdmin = false;
@@ -2063,6 +2141,12 @@ const loginForm = document.getElementById("loginForm");
 const adminPanel = document.getElementById("adminPanel");
 const teamSelect = document.getElementById("teamSelect");
 const scoreInput = document.getElementById("scoreInput");
+const pollOptions = document.getElementById("pollOptions"), pollStatus = document.getElementById("pollStatus");
+const pollResults = document.getElementById("pollResults"), pollTotal = document.getElementById("pollTotal");
+const championsContent = document.getElementById("championsContent");
+const POLL_STORAGE_KEY = "arcadowaCupPollVote_v1";
+let pollData={votes:{},totalVotes:0},pollSubmitting=false,localPollVote=null;
+try{localPollVote=localStorage.getItem(POLL_STORAGE_KEY);}catch(error){localPollVote=null;}
 
 teams.forEach(team=>{
   const option=document.createElement("option");
@@ -2304,7 +2388,9 @@ const views={
   history:document.getElementById("historyView"),
   teams:document.getElementById("teamsView"),
   team:document.getElementById("teamView"),
-  info:document.getElementById("infoView")
+  info:document.getElementById("infoView"),
+  poll:document.getElementById("pollView"),
+  compare:document.getElementById("compareView")
 };
 
 let currentView="home";
@@ -2348,7 +2434,10 @@ document.addEventListener("keydown",e=>{
 });
 
 document.querySelectorAll(".menu-link").forEach(btn=>{
-  btn.addEventListener("click",()=>showView(btn.dataset.view));
+  btn.addEventListener("click",()=>{
+    const target=btn.dataset.scroll;showView(btn.dataset.view);
+    if(target)setTimeout(()=>document.getElementById(target)?.scrollIntoView({behavior:"smooth",block:"start"}),100);
+  });
 });
 
 document.querySelectorAll("[data-go-home]").forEach(btn=>{
@@ -2449,15 +2538,12 @@ function createPlayerCard(team,nickname,index){
 
   /* EMBLEMAT RANGI */
 
-  const emblem=document.createElement("img");
-  emblem.className="player-rank-image";
-  emblem.src=`rangi/emblem-${rankData.tier}.png`;
-  emblem.alt=`Emblemat rangi ${rankData.name}`;
-  emblem.loading="eager";
-
-  emblem.onerror=()=>{
-    emblem.alt="Nie udało się załadować ikony rangi";
-  };
+  let emblem=null;
+  if(rankData.tier!=="unranked"){
+    emblem=document.createElement("img");emblem.className="player-rank-image";
+    emblem.src="rangi/emblem-"+rankData.tier+".png";emblem.alt="Emblemat rangi "+rankData.name;
+    emblem.loading="eager";emblem.onerror=()=>emblem.remove();
+  }
 
   /* NAZWA RANGI */
 
@@ -2502,16 +2588,8 @@ function createPlayerCard(team,nickname,index){
     `Otwórz profil OP.GG zawodnika ${nickname} (${riotId}) w nowej karcie`
   );
 
-  card.append(
-    number,
-    emblem,
-    rank,
-    queue,
-    divider,
-    name,
-    riot,
-    opgg
-  );
+  if(emblem)card.append(number,emblem,rank,queue,divider,name,riot,opgg);
+  else card.append(number,rank,queue,divider,name,riot,opgg);
 
   return card;
 
@@ -2542,11 +2620,35 @@ function openTeamProfile(team){
 
 }
 
+/* HALL OF CHAMPIONS — LIVE TOP 3 */
+function renderChampionsHall(data){
+  if(!championsContent)return;
+  const sorted=sortedTeams(data);championsContent.innerHTML="";
+  const champion=sorted[0];if(!champion){championsContent.textContent="Brak danych o drużynach.";return;}
+  const main=document.createElement("button");main.type="button";main.className="champions-main champions-click";
+  const crown=document.createElement("div");crown.className="champions-crown";crown.textContent="🏆";
+  const label=document.createElement("div");label.className="champions-label";label.textContent="CURRENT CHAMPIONS · 1ST PLACE";
+  const name=document.createElement("div");name.className="champions-team";name.textContent=champion;
+  const pts=document.createElement("div");pts.className="champions-points";pts.textContent=(Number(data[champion])||0).toLocaleString("pl-PL")+" PTS";
+  main.append(crown,label,name,pts);main.addEventListener("click",()=>openTeamProfile(champion));championsContent.appendChild(main);
+  const runners=document.createElement("div");runners.className="champions-runnerups";
+  [{team:sorted[1],medal:"🥈",label:"RUNNER-UP · 2ND PLACE",color:"#d5e0f0",border:"#aabbd866",glow:"#b9cbe933"},{team:sorted[2],medal:"🥉",label:"THIRD PLACE · 3RD PLACE",color:"#d99a70",border:"#c78d6580",glow:"#c78d6533"}].forEach(item=>{
+    if(!item.team)return;const card=document.createElement("button");card.type="button";card.className="champions-place champions-click";
+    card.style.setProperty("--champion-color",item.color);card.style.setProperty("--champion-border",item.border);card.style.setProperty("--champion-glow",item.glow);
+    const medal=document.createElement("span");medal.className="medal";medal.textContent=item.medal;
+    const lab=document.createElement("div");lab.className="place-label";lab.textContent=item.label;
+    const nm=document.createElement("div");nm.className="place-team";nm.textContent=item.team;
+    const points=document.createElement("div");points.className="place-points";points.textContent=(Number(data[item.team])||0).toLocaleString("pl-PL")+" PTS";
+    card.append(medal,lab,nm,points);card.addEventListener("click",()=>openTeamProfile(item.team));runners.appendChild(card);
+  });championsContent.appendChild(runners);
+}
+
 /* RENDEROWANIE PODIUM I KAFELKÓW */
 
 function renderPodiumAndTeams(data){
 
   latestSorted=sortedTeams(data);
+  renderChampionsHall(data);
 
   podium.innerHTML="";
 
@@ -2702,6 +2804,8 @@ renderScores=function(){
 
 };
 
+renderComparison();
+
 /* HISTORIA ZMIAN PUNKTACJI */
 
 const historyList=document.getElementById("historyList");
@@ -2765,6 +2869,58 @@ onSnapshot(historyQuery,snapshot=>{
   console.error(error);
 
 });
+
+/* ANKIETA — WSPÓLNE WYNIKI FIRESTORE */
+function renderPollOptions(){
+  if(!pollOptions)return;pollOptions.innerHTML="";
+  teams.forEach(team=>{const b=document.createElement("button");b.type="button";b.className="poll-option"+(localPollVote===team?" selected":"");b.textContent=(localPollVote===team?"✓  ":"✦  ")+team;b.disabled=!!localPollVote||pollSubmitting;b.addEventListener("click",()=>castPollVote(team));pollOptions.appendChild(b);});
+}
+function renderPollResults(){
+  if(!pollResults)return;pollResults.innerHTML="";const votes=pollData.votes||{};
+  const total=Number(pollData.totalVotes)||teams.reduce((sum,t)=>sum+(Number(votes[t])||0),0);
+  teams.slice().sort((a,b)=>(Number(votes[b])||0)-(Number(votes[a])||0)).forEach(team=>{
+    const count=Number(votes[team])||0,pct=total?count/total*100:0;
+    const item=document.createElement("div");item.className="poll-result";
+    const top=document.createElement("div");top.className="poll-result-top";
+    const nm=document.createElement("span");nm.textContent=team;
+    const val=document.createElement("span");val.textContent=pct.toFixed(1).replace(".",",")+"% · "+count+" gł.";
+    top.append(nm,val);const track=document.createElement("div");track.className="poll-track";
+    const fill=document.createElement("div");fill.className="poll-fill";fill.style.width=pct+"%";track.appendChild(fill);item.append(top,track);pollResults.appendChild(item);
+  });
+  if(pollTotal)pollTotal.textContent="ŁĄCZNIE ODDANO GŁOSÓW: "+total.toLocaleString("pl-PL");
+}
+async function castPollVote(team){
+  if(!teams.includes(team)||localPollVote||pollSubmitting)return;pollSubmitting=true;if(pollStatus)pollStatus.textContent="Zapisywanie głosu...";renderPollOptions();
+  try{await setDoc(pollRef,{votes:{[team]:increment(1)},totalVotes:increment(1),updatedAt:serverTimestamp()},{merge:true});localPollVote=team;try{localStorage.setItem(POLL_STORAGE_KEY,team);}catch(e){}if(pollStatus)pollStatus.textContent="Dziękujemy! Twój głos został zapisany.";}
+  catch(error){if(pollStatus)pollStatus.textContent="Nie udało się zapisać głosu. Sprawdź reguły dostępu Firestore.";console.error(error);}
+  finally{pollSubmitting=false;renderPollOptions();}
+}
+renderPollOptions();
+onSnapshot(pollRef,snap=>{pollData=snap.exists()?snap.data():{votes:{},totalVotes:0};renderPollResults();if(pollStatus)pollStatus.textContent=localPollVote?"Twój głos: "+localPollVote+". W tej przeglądarce nie możesz zagłosować ponownie.":"Wybierz jedną drużynę. Głos można oddać raz w tej przeglądarce.";},error=>{if(pollStatus)pollStatus.textContent="Głosowanie niedostępne — wymagane reguły odczytu i zapisu Firestore.";console.error(error);});
+
+/* PORÓWNANIE DRUŻYN */
+const compareTeamA=document.getElementById("compareTeamA"),compareTeamB=document.getElementById("compareTeamB"),compareOutput=document.getElementById("compareOutput");
+teams.forEach((team,i)=>{[compareTeamA,compareTeamB].forEach(sel=>{const o=document.createElement("option");o.value=team;o.textContent=team;sel.appendChild(o);});if(i===1)compareTeamB.value=team;});
+function rankTierValue(t){return ({iron:1,bronze:2,silver:3,gold:4,platinum:5,emerald:6,diamond:7,master:8,grandmaster:9,challenger:10})[t]||0;}
+function teamAverageRank(team){const list=(playerRanks[team]||[]).filter(r=>r.tier!=="unranked");if(!list.length)return "Brak danych";const avg=list.reduce((n,r)=>n+rankTierValue(r.tier),0)/list.length;const names=["","Iron","Bronze","Silver","Gold","Platinum","Emerald","Diamond","Master","Grandmaster","Challenger"];return names[Math.max(1,Math.min(10,Math.round(avg)))]+" ("+avg.toFixed(1)+"/10)";}
+function renderCompareSide(team,side){
+  const box=document.createElement("section");box.className="compare-side "+side;
+  const title=document.createElement("h3");title.className="compare-team-name";title.textContent=team;
+  const place=latestSorted.indexOf(team)+1;const meta=document.createElement("div");meta.className="compare-meta";meta.textContent="MIEJSCE #"+(place||"—")+" · "+(Number(scores[team])||0).toLocaleString("pl-PL")+" PKT";box.append(title,meta);
+  (teamRosters[team]||[]).forEach((nick,i)=>{const rank=(playerRanks[team]||[])[i]||{tier:"unranked",name:"Unranked"};const row=document.createElement("div");row.className="compare-player";
+    if(rank.tier!=="unranked"){const img=document.createElement("img");img.className="compare-emblem";img.src="rangi/emblem-"+rank.tier+".png";img.alt="Emblemat "+rank.name;img.onerror=()=>img.remove();row.appendChild(img);}
+    const info=document.createElement("div");info.className="compare-player-info";const name=document.createElement("div");name.className="compare-player-name";name.textContent=nick;const rn=document.createElement("div");rn.className="compare-player-rank";rn.textContent=rank.name;info.append(name,rn);row.appendChild(info);box.appendChild(row);
+  });
+  const stats=document.createElement("div");stats.className="compare-stats";stats.textContent="ŚREDNIA RANGA: "+teamAverageRank(team);
+  const pts=document.createElement("div");pts.textContent="PUNKTY: "+(Number(scores[team])||0).toLocaleString("pl-PL")+" · POZYCJA: #"+(place||"—");stats.appendChild(pts);box.appendChild(stats);return box;
+}
+function renderComparison(){
+  if(!compareOutput)return;const a=compareTeamA.value,b=compareTeamB.value;
+  if(!a||!b||a===b){compareOutput.innerHTML='<div class="compare-hint">Wybierz dwie różne drużyny, aby je porównać.</div>';return;}
+  compareOutput.innerHTML="";const arena=document.createElement("div");arena.className="compare-arena";
+  const vs=document.createElement("div");vs.className="compare-vs";vs.textContent="VS";arena.append(renderCompareSide(a,"blue"),vs,renderCompareSide(b,"fire"));compareOutput.appendChild(arena);
+}
+document.getElementById("compareStart").addEventListener("click",renderComparison);
 
 /* ANIMOWANE WEJŚCIE NA STRONĘ */
 
